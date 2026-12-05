@@ -202,6 +202,72 @@ details.card[open] summary::after{content:"–"}
 .fc span{display:block;font-size:13px;color:var(--steel)}
 .fc b{display:block;font-family:var(--cond);font-weight:700;font-size:22px;white-space:nowrap;line-height:1.15;margin-top:2px}
 .fc em{display:block;font-style:normal;font-size:12px;color:var(--steel);margin-top:2px}
+.weekwrap{margin:12px 0 4px}
+.wkhead{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.wkhead>div{flex:1}
+.wkhead b{font-family:var(--cond);font-weight:700;font-size:21px;margin-right:8px}
+.wkhead span{color:var(--steel);font-size:14px}
+.iconbtn.sm{min-width:40px;height:40px;font-size:22px;line-height:1;background:var(--surface)}
+.iconbtn.sm:disabled{opacity:.35}
+.wkstrip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.wkday{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0 8px;border:1px solid var(--line);border-radius:10px;background:var(--surface);min-height:44px}
+.wkday .wd{font-size:11px;color:var(--steel);white-space:nowrap}
+.wkday .dn{font-family:var(--cond);font-weight:700;font-size:18px;line-height:1}
+.wkday.today{border-color:var(--ink)}
+.wkday.sel{background:var(--ink);border-color:var(--ink)}
+.wkday.sel .wd,.wkday.sel .dn{color:var(--bg)}
+.ic{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;color:var(--steel)}
+.ic.none{color:transparent}
+.ic.plan{color:var(--steel);background:var(--bg)}
+.ic.due{color:#fff;background:var(--rep)}
+.ic.done{color:#fff;background:var(--go)}
+.wkday.sel .ic.plan{background:transparent;color:var(--bg);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--bg) 45%,transparent)}
+.wklegend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--steel);margin:8px 0 0}
+.lg{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.lg.due{background:var(--rep)} .lg.done{background:var(--go)} .lg.plan{background:var(--surface);box-shadow:inset 0 0 0 1px var(--steel)}
+.wkdetail{margin-top:10px}
+.wkrow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:9px 10px;margin-bottom:6px}
+.wkrow:disabled{opacity:.7;cursor:default}
+.wkrow .tx{flex:1;min-width:0}
+.wkrow .tx b{display:block;font-family:var(--cond);font-weight:700;font-size:18px;line-height:1.15}
+.wkrow .tx span{font-size:13px;color:var(--steel)}
+.wpill{font-size:12px;font-weight:600;border-radius:6px;padding:2px 8px;white-space:nowrap}
+.wpill.ok{background:var(--go);color:#fff} .wpill.dueP{background:var(--rep);color:#fff} .wpill.planP{background:var(--bg);color:var(--steel);box-shadow:inset 0 0 0 1px var(--line)}
+.rrow{width:100%;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;font:inherit;color:inherit;border-radius:0}
+.rrow.next{border-radius:8px}
+.loglist .row{width:100%;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;font:inherit;color:inherit}
+.rfstate{font-size:13px;color:var(--steel);white-space:nowrap}
+#runForm .navdays{margin-top:18px}
+#runForm .danger{display:block;margin-top:6px}
+#runForm .danger.hidden{display:none}
+.painkey span:nth-child(2){text-align:center}
+.navdays button:disabled{opacity:.4}
+.twhead{display:flex;align-items:baseline;gap:10px;width:100%;background:none;border:0;padding:4px 0 8px;text-align:left;color:inherit}
+.twhead b{font-family:var(--cond);font-weight:700;font-size:21px}
+.twhead span{flex:1;color:var(--steel);font-size:14px}
+.twhead i{font-style:normal;color:var(--steel);font-size:20px}
+.twplan{margin-bottom:12px}
+.twtitle{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+.twtitle b{font-weight:600;font-size:15px}
+.twtitle span{font-size:13px;color:var(--steel)}
+.twgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.twgrid.few{grid-template-columns:repeat(3,minmax(0,1fr))}
+.twchip{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:64px;padding:8px 9px;border:1px solid var(--line);border-radius:10px;background:var(--surface);text-align:left;color:inherit}
+.twchip .l{font-family:var(--cond);font-weight:700;font-size:17px;line-height:1.1}
+.twchip .s{font-size:12px;color:var(--steel);line-height:1.25;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.twchip .m{font-size:11px;font-weight:600;margin-top:auto}
+.twchip.rest{background:repeating-linear-gradient(135deg,var(--rest) 0 4px,transparent 4px 8px),var(--surface)}
+.twchip.done{background:var(--go);border-color:var(--go);color:#fff}
+.twchip.done .s{color:#fff;opacity:.9}
+.twchip.done.t-rep{background:var(--rep);border-color:var(--rep)}
+.twchip.done.t-back{background:var(--back);border-color:var(--back)}
+.twchip.part{box-shadow:inset 0 -4px 0 var(--plate)}
+.twchip.part .m{color:var(--steel)}
+.twchip.next{border:2px solid var(--ink)}
+.twchip.doing{background:var(--plate);border-color:var(--plate);color:var(--plate-ink)}
+.twchip.doing .s{color:var(--plate-ink);opacity:.8}
+.twchip.doing.part{box-shadow:none}
+.twchip.doing .m{color:var(--plate-ink)}
 .timer:not(.on){visibility:hidden}
 .timein{display:grid;grid-template-columns:1fr 18px 1fr;align-items:center;gap:6px}
 .timein input{height:56px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-align:center;font-family:var(--cond);font-weight:800;font-size:30px;min-width:0;width:100%}
@@ -221,6 +287,7 @@ details.card[open] summary::after{content:"–"}
 <body>
 <div class="wrap">
   <div class="modebar" id="modeBar"><div class="modeseg" id="modeSeg" role="group" aria-label="Program"><button data-m="gym" aria-pressed="true">Gethin 84</button><button data-m="run" aria-pressed="false">Run to 10 km</button></div></div>
+  <div class="weekwrap" id="weekWrap"></div>
   <!-- HOME -->
   <section id="home">
     <div class="tabs" role="tablist">
@@ -280,12 +347,12 @@ details.card[open] summary::after{content:"–"}
     </div>
     <details class="card rules" id="rRules">
       <summary>Pain rules</summary>
-      <p>Rate your leg 0–10 during the run, and again the next morning. The app uses both to set your next run.</p>
-      <p><span class="dot go" style="display:inline-block;width:10px;height:10px;border-radius:50%"></span> <b>Green:</b> 0–2 during, 0 next morning. Move up to the next distance.</p>
-      <p><span class="dot rep" style="display:inline-block;width:10px;height:10px;border-radius:50%"></span> <b>Amber:</b> 3–4 during, or any pain still there next morning. Repeat the same distance.</p>
-      <p><span class="dot back" style="display:inline-block;width:10px;height:10px;border-radius:50%"></span> <b>Red:</b> 5+ at any point, sharp pinpoint pain on the bone, limping, or amber two runs in a row. Stop, drop back a week, and check with your physio.</p>
+      <p>Rate your leg 0–10 during the run, and again the next morning. The higher of the two sets your next run.</p>
+      <p><span class="dot go" style="display:inline-block;width:10px;height:10px;border-radius:50%"></span> <b>Green, 0–5:</b> move up to the next distance.</p>
+      <p><span class="dot rep" style="display:inline-block;width:10px;height:10px;border-radius:50%"></span> <b>Amber, 6–8:</b> no increase. Repeat the distance you just ran.</p>
+      <p><span class="dot back" style="display:inline-block;width:10px;height:10px;border-radius:50%"></span> <b>Red, 9–10,</b> or sharp pinpoint pain on the bone, or limping: drop back about a week and check with your physio.</p>
       <p>Your target is your longest pain-free run plus 10%, never more than 0.4 km at once. Run further and the plan builds from that; run shorter and the target stays put.</p>
-      <p>Run at an easy, conversational pace. Keep at least one rest day between runs.</p>
+      <p>Run at an easy, conversational pace, with at least one rest day between runs. Tap any run in the plan or log to view or edit it.</p>
     </details>
     <div class="sec">
       <h3>Your plan</h3><p class="note" style="margin:4px 0 0">Updates after every run you log.</p>
@@ -297,10 +364,12 @@ details.card[open] summary::after{content:"–"}
     </div>
   </section>
   <section id="runForm" class="hidden">
-    <div class="bar"><button class="iconbtn" id="rfBack" aria-label="Back to running plan"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="rfTitle">Log run</h2></div>
+    <div class="bar"><button class="iconbtn" id="rfBack" aria-label="Back to running plan"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="rfTitle">Run</h2><span class="rfstate" id="rfState"></span></div>
+    <div id="rfFuture" class="card hidden"><h4 id="rfFutTitle"></h4><p id="rfFutText"></p></div>
+    <div id="rfFields">
     <div class="field">
       <label class="lbl" for="rfKm">Distance run (km)</label>
-      <div class="stepper"><button id="rfMinus" aria-label="Minus 0.1 km">−</button><input id="rfKm" inputmode="decimal" aria-label="Distance in km"><button id="rfPlus" aria-label="Plus 0.1 km">+</button></div>
+      <div class="stepper"><button id="rfMinus" aria-label="Minus 0.05 km">−</button><input id="rfKm" inputmode="decimal" aria-label="Distance in km"><button id="rfPlus" aria-label="Plus 0.05 km">+</button></div>
       <p class="hint" id="rfTarget"></p>
     </div>
     <div class="field">
@@ -309,23 +378,22 @@ details.card[open] summary::after{content:"–"}
       <p class="paceout" id="rfPace"><small>Enter your time to see your pace per km.</small></p>
     </div>
     <div class="field">
-      <label for="rfDate">Date</label>
-      <input type="date" id="rfDate">
-    </div>
-    <div class="field">
       <span class="lbl">Leg pain during the run</span>
       <div class="pain" id="rfDuring"></div>
-      <div class="painkey"><span>0 none</span><span>10 worst</span></div>
+      <div class="painkey"><span>0–5 green</span><span>6–8 amber</span><span>9–10 red</span></div>
     </div>
     <div class="field">
       <label class="check"><input type="checkbox" id="rfFlag"><span>Sharp, pinpoint pain on the bone, or I was limping</span></label>
     </div>
-    <details class="card">
-      <summary>Next-morning pain (if logging late)</summary>
-      <p class="note" style="margin-top:6px">Leave this for tomorrow normally. The app will ask you in the morning.</p>
+    <div class="field">
+      <span class="lbl">Next-morning pain <span class="note" style="font-weight:400">(optional)</span></span>
       <div class="pain" id="rfMorning"></div>
-    </details>
+      <p class="hint">Fill this in the next day. The home page will remind you.</p>
+    </div>
     <button class="primary finish" id="rfSave">Save run</button>
+    <button class="danger hidden" id="rfDelete">Delete this run</button>
+    </div>
+    <div class="navdays"><button class="secondary" id="rfPrev">Previous run</button><button class="secondary" id="rfNext">Next run</button></div>
   </section>
 </div>
 <div class="timer" id="timer" aria-live="polite"><span class="t" id="tVal">1:30</span><span class="lbl" id="tLbl">Rest</span><button id="tSub" aria-label="Subtract 15 seconds">−15s</button><button id="tAdd" aria-label="Add 15 seconds">+15s</button><button id="tSkip">Done</button></div>
@@ -361,6 +429,13 @@ function dayProgress(d){
   return tot? got/tot : 0;
 }
 function currentDayNum(){ for (const d of DAYS){ const r=rec(d.n); if(!r||!r.done) return d.n; } return 84; }
+// The day you're doing now: the unfinished day in this week you last worked on, else the first unfinished day.
+function activeDayNum(){
+  const first = currentDayNum(), w = DAYS[first-1].w;
+  let best = null, bt = 0;
+  DAYS.filter(d => d.w === w).forEach(d => { const r = rec(d.n); if (r && !r.done && dayProgress(d) > 0 && (r.updatedAt||0) > bt){ bt = r.updatedAt||0; best = d.n; } });
+  return best || first;
+}
 
 /* ---------- persistence ---------- */
 let remote = null, uid = null; const pending = new Map(); const writing = new Set();
@@ -413,7 +488,7 @@ async function connect(){
 
 /* ---------- home ---------- */
 function renderHome(){
-  const n = currentDayNum(), d = DAYS[n-1];
+  const n = activeDayNum(), d = DAYS[n-1];
   $("heroNum").innerHTML = "<small>Day</small>"+n;
   $("heroWhat").textContent = isRestDay(d) ? "Rest day" : d.title;
   const lifts = d.items.filter(i=>i.sets.length).length;
@@ -498,10 +573,10 @@ function renderHist(){
 
 /* ---------- workout ---------- */
 function openDay(n){
-  curDay = n; $("home").classList.add("hidden"); $("modeBar").classList.add("hidden"); $("work").classList.remove("hidden");
+  curDay = n; $("home").classList.add("hidden"); $("modeBar").classList.add("hidden"); $("weekWrap").classList.add("hidden"); $("work").classList.remove("hidden");
   renderWork(); window.scrollTo(0,0);
 }
-function closeDay(){ curDay=null; stopTimer(); $("work").classList.add("hidden"); $("home").classList.remove("hidden"); $("modeBar").classList.remove("hidden"); render(); window.scrollTo(0,0); }
+function closeDay(){ curDay=null; stopTimer(); $("work").classList.add("hidden"); $("home").classList.remove("hidden"); $("modeBar").classList.remove("hidden"); $("weekWrap").classList.remove("hidden"); render(); window.scrollTo(0,0); }
 function renderWork(){
   const d = DAYS[curDay-1]; const r = rec(curDay) || { items:{} }; const u = state.settings.unit;
   $("barTitle").textContent = `Day ${d.n}`;
@@ -611,7 +686,7 @@ $("finishBtn").onclick=()=>{ const r=ensureRec(curDay); r.done=!r.done; if(r.don
 $("prevDay").onclick=()=>{ if(curDay>1){ stopTimer(); openDay(curDay-1);} };
 $("nextDay").onclick=()=>{ if(curDay<84){ stopTimer(); openDay(curDay+1);} };
 $("backBtn").onclick=closeDay;
-$("startBtn").onclick=()=>openDay(currentDayNum());
+$("startBtn").onclick=()=>openDay(activeDayNum());
 $("grid").addEventListener("click",e=>{ const b=e.target.closest(".cell"); if(b) openDay(+b.dataset.n); });
 document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
   document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",String(x===t)));
@@ -641,8 +716,8 @@ $("tSkip").onclick=stopTimer;
 $("tSub").onclick=()=>{ tEnd-=15000; tick(); };
 
 
-/* ================= Running program: 1 km to 10 km, self-adjusting ================= */
-const RSTART = "2026-12-05", GOAL_KM = 10, GOAL_DATE = "2027-03-03", EASY_WEEKS = [5, 10];
+/* ================= Running program: 1 km to 10 km, self-adjusting, no fixed dates ================= */
+const GOAL_KM = 10, PLAN_RUNS = 39, EASY_WEEKS = [5, 10];
 const RKEY = "run90-log-v1", MKEY = "app-mode";
 let run = { logs:[], updatedAt:0 };
 try { const s = JSON.parse(localStorage.getItem(RKEY) || "null"); if (s && Array.isArray(s.logs)) run = s; } catch(e) {}
@@ -657,55 +732,52 @@ const dayDiff = (a, b) => Math.round((parseISO(b) - parseISO(a)) / 864e5);
 const fmtDay = s => parseISO(s).toLocaleDateString(undefined, { weekday:"short", month:"short", day:"numeric" });
 const fmtKm = k => { const r = Math.round(k*100)/100; return Math.abs(r*10 - Math.round(r*10)) > 1e-6 ? r.toFixed(2) : r.toFixed(1); };
 const floor20 = x => Math.floor(x*20 + 1e-9) / 20;
-const weekOf = s => Math.floor(dayDiff(RSTART, s) / 7) + 1;
-const isRunDay = s => { const k = ((dayDiff(RSTART, s) % 7) + 7) % 7; return k === 0 || k === 2 || k === 4; };
-const nextRunDay = from => { let d = from; for (let i = 0; i < 8 && !isRunDay(d); i++) d = addDays(d, 1); return d; };
+const weekOfRun = idx => Math.floor(idx / 3) + 1;   // runs 1–3 are week 1, 4–6 week 2, …
 
-// The rule: grow by 10% of your longest run, at least 0.1 km and never more than 0.4 km.
+// Target rule: your longest pain-free run plus 10%, at least 0.1 km, never more than 0.4 km at once.
 function stepFor(L){ return Math.max(0.1, Math.min(0.1 * L, 0.4)); }
-function targetFor(L, hold, dateISO){
-  if (EASY_WEEKS.includes(weekOf(dateISO))) return { km: Math.max(1, Math.round(0.75 * L * 20) / 20), kind: "easy" };
+function targetFor(L, hold, idx){
+  if (EASY_WEEKS.includes(weekOfRun(idx))) return { km: Math.max(1, Math.round(0.75 * L * 20) / 20), kind: "easy" };
   if (hold) return { km: L, kind: "build" };
   return { km: Math.min(GOAL_KM, Math.max(L + 0.05, floor20(L + stepFor(L)))), kind: "build" };
 }
-
 function saveRun(){ run.updatedAt = Date.now(); try { localStorage.setItem(RKEY, JSON.stringify(run)); } catch(e) {} if (typeof queueRemote === "function") queueRemote("run"); }
-function sortedLogs(){ return run.logs.slice().sort((a,b)=> a.date===b.date ? a.id-b.id : (a.date<b.date?-1:1)); }
+function sortedLogs(){ return run.logs.slice().sort((a, b) => a.id - b.id); }
 
-function hasPain(l){ return l.during >= 3 || (l.morning != null && l.morning >= 1); }
-function verdictFor(l, prev){
+// Pain scale: 0–5 green, 6–8 amber (repeat the distance), 9–10 red (step back).
+const painClass = v => v <= 5 ? "go" : (v <= 8 ? "rep" : "back");
+function verdictFor(l){
   const m = l.morning;
-  if (l.flag || l.during >= 5 || (m != null && m >= 5)) return "back";
-  if (hasPain(l)) return prev === "rep" ? "back" : "rep";  // amber twice in a row steps back
+  if (l.flag || l.during >= 9 || (m != null && m >= 9)) return "back";
+  if (l.during >= 6 || (m != null && m >= 6)) return "rep";
   return "go";
 }
-// Walk every logged run. Your level is your longest pain-free run; it sets the next target.
 function runStatus(){
-  let L = 1.0, hold = true, prev = null;
+  let L = 1.0, hold = true, rep = null;   // rep: distance to repeat after an amber run
   const logs = sortedLogs();
-  logs.forEach(l => {
-    const t = targetFor(L, hold, l.date); l.target = t.km; l.kind = t.kind; l.before = L;
-    const v = verdictFor(l, prev); l.verdict = v; l.pending = (l.morning == null);
+  const tgt = (i) => { const t = targetFor(L, hold, i); return (rep != null && t.kind === "build") ? { km: rep, kind: "build" } : t; };
+  logs.forEach((l, i) => {
+    const t = tgt(i); l.target = t.km; l.kind = t.kind; l.before = L; l.idx = i;
+    const v = verdictFor(l); l.verdict = v; l.pending = (l.morning == null);
     l.spike = v === "go" && l.km > L * 1.1 + 0.05;
-    if (v === "go"){ if (l.km > L + 0.001) { L = Math.round(l.km * 100) / 100; hold = false; } else if (l.km >= t.km - 0.05 && t.kind === "build") hold = false; }
-    else if (v === "back"){ L = Math.max(1, Math.round(L * 0.75 * 20) / 20); hold = true; }
-    prev = v;
+    if (v === "go"){ rep = null; if (l.km > L + 0.001) { L = Math.round(l.km * 100) / 100; hold = false; } else if (l.km >= t.km - 0.05 && t.kind === "build") hold = false; }
+    else if (v === "rep"){ rep = Math.max(1, Math.round(Math.min(l.km, t.km) * 100) / 100); }
+    else { rep = null; L = Math.max(1, Math.round(L * 0.75 * 20) / 20); hold = true; }
   });
   const last = logs[logs.length - 1] || null, t = todayISO();
-  let due;
-  if (!last) due = t > RSTART ? t : RSTART;
-  else { const earliest = addDays(last.date, 2); due = earliest <= t ? t : nextRunDay(earliest); }
-  return { L, hold, logs, last, due, next: targetFor(L, hold, due), done: L >= GOAL_KM - 0.001 };
+  const ready = !last || dayDiff(last.date, t) >= 2;
+  const due = ready ? t : addDays(last.date, 2);
+  return { L, hold, logs, last, ready, due, next: tgt(logs.length), done: L >= GOAL_KM - 0.001 };
 }
-// Project the rest of the plan forward from where you are now, assuming each run goes to plan.
+// Project the rest from where you are now, assuming each run goes to plan, one run every other day.
 function projection(st){
-  const out = []; let L = st.L, hold = st.hold, d = st.due, first = true, n = 0;
-  while (n++ < 80){
-    const t = first ? st.next : targetFor(L, hold, d);
-    out.push({ date: d, km: t.km, kind: t.kind, week: weekOf(d) });
+  const out = []; let L = st.L, hold = st.hold, d = st.due;
+  for (let i = st.logs.length; i < st.logs.length + 80; i++){
+    const t = i === st.logs.length ? st.next : targetFor(L, hold, i);
+    out.push({ idx: i, date: d, km: t.km, kind: t.kind, week: weekOfRun(i) });
     if (t.kind === "build") { L = Math.max(L, t.km); hold = false; }
     if (L >= GOAL_KM - 0.001 && t.kind === "build") break;
-    first = false; d = nextRunDay(addDays(d, 2));
+    d = addDays(d, 2);
   }
   return out;
 }
@@ -714,37 +786,39 @@ function painButtons(el, val, onPick){
   el.innerHTML = "";
   for (let i = 0; i <= 10; i++){
     const b = document.createElement("button"); b.type = "button"; b.textContent = i;
-    b.className = i <= 2 ? "p-g" : (i <= 4 ? "p-a" : "p-r");
+    b.className = "p-" + ({ go: "g", rep: "a", back: "r" })[painClass(i)];
     b.setAttribute("aria-pressed", String(val === i)); b.setAttribute("aria-label", "Pain " + i + " out of 10");
     b.onclick = () => { onPick(val === i ? null : i); };
     el.appendChild(b);
   }
 }
 const VTEXT = { go:"Green", rep:"Amber", back:"Red" };
+const paceOf = l => l.sec > 0 && l.km > 0 ? l.sec / l.km : null;
+const fmtPace = s => { if (!(s > 0)) return "–"; s = Math.round(s); return Math.floor(s/60) + ":" + pad(s % 60); };
+const fmtDur = s => { s = Math.round(s); const h = Math.floor(s/3600), m = Math.floor(s%3600/60); return h ? h + ":" + pad(m) + ":" + pad(s%60) : m + ":" + pad(s%60); };
 
 function renderRun(){
+  renderWeekStrip();
   const st = runStatus(), t = todayISO(), proj = st.done ? [] : projection(st);
-  const hit = km => { const lg = st.logs.find(l => l.verdict === "go" && l.km >= km - 0.001); if (lg) return { date: lg.date, done: true }; const p = proj.find(x => x.kind === "build" && x.km >= km - 0.001); return p ? { date: p.date, done: false } : null; };
-  const h5 = hit(5), h10 = hit(10);
+  const runAt = km => { const lg = st.logs.find(l => l.verdict === "go" && l.km >= km - 0.001); if (lg) return { n: lg.idx + 1, done: true }; const p = proj.find(x => x.kind === "build" && x.km >= km - 0.001); return p ? { n: p.idx + 1, done: false } : null; };
+  const r5 = runAt(5), r10 = runAt(10);
   // hero
   if (st.done){
     $("rKm").innerHTML = "10<small>km</small>"; $("rMeta").textContent = "Goal reached";
     $("rDue").textContent = "You've run 10 km. Next up: time goals."; $("rLogBtn").textContent = "Log an extra run";
   } else {
     $("rKm").innerHTML = fmtKm(st.next.km) + "<small>km</small>";
-    const repeat = st.last && (st.last.verdict === "rep" || st.last.verdict === "back");
-    $("rMeta").textContent = `Run ${st.logs.length + 1}, week ${weekOf(st.due)}` + (st.next.kind === "easy" ? ", easier week" : "") + (repeat ? (st.last.verdict === "back" ? ", stepped back" : ", repeat") : "");
-    const since = st.last ? dayDiff(st.last.date, t) : 99;
-    if (st.last && since < 2) $("rDue").innerHTML = `Rest day today. Next run <b>${fmtDay(st.due)}</b>.`;
-    else if (st.due <= t) $("rDue").innerHTML = "<b>Ready today.</b> Easy, conversational pace.";
-    else $("rDue").innerHTML = `Next run <b>${fmtDay(st.due)}</b>.`;
-    $("rLogBtn").textContent = (st.last && since < 2) ? "Log a run anyway" : "Log this run";
+    const lv = st.last && st.last.verdict;
+    $("rMeta").textContent = `Run ${st.logs.length + 1}, week ${weekOfRun(st.logs.length)}` + (st.next.kind === "easy" ? ", easier week" : "") + (lv === "rep" ? ", repeat" : (lv === "back" ? ", stepped back" : ""));
+    if (st.ready) $("rDue").innerHTML = "<b>Ready today.</b> Easy, conversational pace.";
+    else $("rDue").innerHTML = st.last.date === t ? "You ran today. <b>Next run in 2 days.</b>" : "<b>Rest day today.</b> Next run tomorrow.";
+    $("rLogBtn").textContent = st.ready ? "Log this run" : "Log a run anyway";
   }
   // morning check
   const mc = $("rMorning"); mc.innerHTML = "";
   if (st.last && st.last.morning == null && st.last.date < t){
     const card = document.createElement("div"); card.className = "card";
-    card.innerHTML = `<h4>How's your leg this morning?</h4><p>After your ${fmtKm(st.last.km)} km run on ${fmtDay(st.last.date)}. 0 is no pain.</p><div class="pain"></div>`;
+    card.innerHTML = `<h4>How's your leg this morning?</h4><p>After Run ${st.last.idx + 1} (${fmtKm(st.last.km)} km). 0 is no pain.</p><div class="pain"></div>`;
     painButtons(card.querySelector(".pain"), null, v => { const L = run.logs.find(x => x.id === st.last.id); L.morning = v; saveRun(); renderRun(); });
     mc.appendChild(card);
   }
@@ -755,24 +829,24 @@ function renderRun(){
     let h, p;
     if (v === "go"){
       h = "Green: target updated";
-      p = st.done ? "That was 10 km. Goal reached." : (L.km > L.target + 0.05 ? `You ran ${fmtKm(L.km)} km, past your ${fmtKm(L.target)} km target. Your plan now builds from ${fmtKm(L.km)} km, so next run is ${nk} km.` : (L.km < L.target - 0.05 ? `You ran ${fmtKm(L.km)} of ${fmtKm(L.target)} km, pain-free. Next run is ${nk} km.` : `Leg felt good. Next run is ${nk} km.`));
+      p = st.done ? "That was 10 km. Goal reached." : (L.km > L.target + 0.05 ? `You ran ${fmtKm(L.km)} km, past your ${fmtKm(L.target)} km target. Your plan now builds from ${fmtKm(L.km)} km, so next run is ${nk} km.` : (L.km < L.target - 0.05 ? `You ran ${fmtKm(L.km)} of ${fmtKm(L.target)} km. Next run is ${nk} km.` : `Next run goes up to ${nk} km.`));
       if (L.spike) p += ` That run was ${Math.round((L.km / L.before - 1) * 100)}% longer than your previous longest. Jumps over 10% are linked to more injuries, so stay close to the target next time.`;
-    } else if (v === "rep"){ h = "Amber: repeat the distance"; p = L.km < L.target - 0.05 && !(L.during >= 3 || (L.morning != null && L.morning >= 1)) ? `You ran ${fmtKm(L.km)} of ${fmtKm(L.target)} km, so try ${nk} km again.` : `Some pain showed up. Repeat ${nk} km before moving on.`; }
-    else { h = "Red: step back"; p = `Next run drops to ${nk} km. If the pain is sharp, on the bone, or you're limping, stop running and check with your physio.`; }
+    } else if (v === "rep"){ h = "Amber: repeat the distance"; p = `Pain was above 5, so there's no increase. Next run repeats ${nk} km.`; }
+    else { h = "Red: step back"; p = `Next run drops to ${nk} km. With pain this high, or sharp pain on the bone, stop running and check with your physio.`; }
+    if (L.morning != null && L.morning >= 3) p += " Pain still there the next morning is worth mentioning to your physio.";
     if (L.pending && v !== "back") p += " This may change after your morning check.";
     const card = document.createElement("div"); card.className = "card verdict " + v;
     const h4 = document.createElement("h4"); h4.innerHTML = '<span class="dot"></span>'; h4.append(h);
     const pp = document.createElement("p"); pp.textContent = p; card.append(h4, pp); vc.appendChild(card);
   }
-  // forecast
+  // forecast in runs, not dates
+  const lag = r10 && !r10.done ? r10.n - PLAN_RUNS : 0;
+  const tone = !r10 ? "" : r10.done ? "Goal reached" : (lag < 0 ? `${-lag} runs ahead` : (lag === 0 ? "On track" : `${lag} runs behind`));
   const fc = $("rForecast");
-  const lag = h10 && !h10.done ? dayDiff(GOAL_DATE, h10.date) : 0;
-  const tone = !h10 ? "" : h10.done ? "Goal reached" : lag <= 0 ? (lag < 0 ? `${-lag} days ahead of plan` : "On track") : `${lag} days behind plan`;
-  const md = s => parseISO(s).toLocaleDateString(undefined, { month:"short", day:"numeric" });
-  fc.innerHTML = `<div class="fc"><span>5 km</span><b>${h5 ? md(h5.date) : "–"}</b><em>${h5 ? (h5.done ? "Done" : "Projected") : ""}</em></div>
-    <div class="fc"><span>10 km</span><b>${h10 ? md(h10.date) : "–"}</b><em>${h10 ? (h10.done ? "Done" : "Projected") : ""}</em></div>
-    <div class="fc"><span>Goal</span><b>${md(GOAL_DATE)}</b><em>${tone}</em></div>`;
-  // chart: done runs + projected runs
+  fc.innerHTML = `<div class="fc"><span>5 km</span><b>${r5 ? "Run " + r5.n : "–"}</b><em>${r5 ? (r5.done ? "Done" : "Projected") : ""}</em></div>
+    <div class="fc"><span>10 km</span><b>${r10 ? "Run " + r10.n : "–"}</b><em>${r10 ? (r10.done ? "Done" : "Projected") : ""}</em></div>
+    <div class="fc"><span>Plan</span><b>${PLAN_RUNS} runs</b><em>${tone}</em></div>`;
+  // chart
   const items = st.logs.map(l => ({ km: l.km, s: "done", v: l.verdict })).concat(proj.map((x, i) => ({ km: x.km, s: i === 0 ? "next" : "plan" })));
   const box = $("rChart"), W = Math.max(300, box.clientWidth || 360), H = 160, pl = 22, pb = 18, bw = (W - pl) / Math.max(items.length, 1), ys = v => H - pb - Math.min(v, 11) / 11 * (H - pb - 6);
   let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${st.logs.length} runs done and ${proj.length} projected, rising to 10 km.">`;
@@ -784,48 +858,42 @@ function renderRun(){
   svg += `<text x="${pl}" y="${H-4}" font-size="10" fill="var(--steel)" font-family="Barlow, sans-serif">Run 1</text><text x="${W}" y="${H-4}" text-anchor="end" font-size="10" fill="var(--steel)" font-family="Barlow, sans-serif">Run ${items.length}</text></svg>`;
   box.innerHTML = svg + `<div class="cap"><span>Yellow: done. Dark: next. Grey: projected.</span><span>Dashed: 5 km</span></div>`;
   $("rCount").textContent = st.done ? "Goal reached" : `${st.logs.length} done, ${proj.length} to go`;
-  // plan by week: logged runs, then projected
+  // plan by week of runs; every row opens that run
   const pl2 = $("rPlan"); pl2.innerHTML = "";
-  const rows = st.logs.map(l => ({ date: l.date, km: l.km, target: l.target, kind: l.kind, log: l })).concat(proj.map((x, i) => ({ date: x.date, km: x.km, kind: x.kind, next: i === 0 })));
-  { const f5 = rows.find(r => !r.log && r.kind === "build" && r.km >= 5); if (f5 && !(h5 && h5.done)) f5.mile = true; const f10 = rows.find(r => !r.log && r.km >= 10); if (f10) f10.mile = true; }
-  const weeks = {}; rows.forEach(r => { const w = Math.max(1, weekOf(r.date)); (weeks[w] = weeks[w] || []).push(r); });
+  const rows = st.logs.map(l => ({ idx: l.idx, km: l.km, target: l.target, kind: l.kind, log: l })).concat(proj.map((x, i) => ({ idx: x.idx, km: x.km, kind: x.kind, next: i === 0 })));
+  { const f5 = rows.find(r => !r.log && r.kind === "build" && r.km >= 5); if (f5 && !(r5 && r5.done)) f5.mile = true; const f10 = rows.find(r => !r.log && r.km >= 10); if (f10) f10.mile = true; }
+  const weeks = {}; rows.forEach(r => { const w = weekOfRun(r.idx); (weeks[w] = weeks[w] || []).push(r); });
   Object.keys(weeks).map(Number).sort((a, b) => a - b).forEach(w => {
     const rs = weeks[w], tot = rs.reduce((a, r) => a + r.km, 0);
     const bx = document.createElement("div"); bx.className = "rweek";
     const h4 = document.createElement("h4"); h4.textContent = "Week " + w + (EASY_WEEKS.includes(w) ? " (easier)" : "");
     const sp = document.createElement("span"); sp.textContent = fmtKm(tot) + " km total"; h4.appendChild(sp); bx.appendChild(h4);
     rs.forEach(r => {
-      const row = document.createElement("div"); row.className = "rrow" + (r.log ? " done" : "") + (r.next ? " next" : "") + (r.mile ? " mile" : "");
-      const n = document.createElement("span"); n.className = "n"; n.textContent = fmtDay(r.date).split(",")[0];
+      const row = document.createElement("button"); row.className = "rrow" + (r.log ? " done" : "") + (r.next ? " next" : "") + (r.mile ? " mile" : "");
+      const n = document.createElement("span"); n.className = "n"; n.textContent = "Run " + (r.idx + 1);
       const d = document.createElement("span"); d.className = "d";
-      if (r.log){ d.innerHTML = '<span class="dot ' + r.log.verdict + '" style="display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px"></span>'; d.append(fmtDay(r.date).replace(/^\w+,?\s*/, "") + ", target " + fmtKm(r.target)); }
-      else d.textContent = fmtDay(r.date).replace(/^\w+,?\s*/, "") + (r.next ? ", next" : "");
+      if (r.log){ d.innerHTML = '<span class="dot ' + r.log.verdict + '" style="display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px"></span>'; d.append("Done, target " + fmtKm(r.target) + (paceOf(r.log) ? ", " + fmtPace(paceOf(r.log)) + " /km" : "")); }
+      else d.textContent = r.next ? "Next" : (r.kind === "easy" ? "Easier run" : "Planned");
       const k = document.createElement("span"); k.className = "k"; k.textContent = fmtKm(r.km) + " km";
-      row.append(n, d, k); bx.appendChild(row);
+      row.append(n, d, k); row.onclick = () => openRunPage(r.idx); bx.appendChild(row);
     });
     pl2.appendChild(bx);
   });
   renderPace(st);
-  // log
+  // log, newest first; tap to edit
   const lg = $("rLog"); lg.innerHTML = "";
   if (!st.logs.length) lg.innerHTML = '<p class="empty">No runs yet. After each run, log the distance and your pain score. Your next target updates from what you actually ran.</p>';
-  st.logs.slice().reverse().forEach((l, j) => {
-    const row = document.createElement("div"); row.className = "row";
-    const t1 = document.createElement("span"); t1.className = "t"; t1.textContent = fmtKm(l.km) + " km";
+  st.logs.slice().reverse().forEach(l => {
+    const row = document.createElement("button"); row.className = "row";
+    const t1 = document.createElement("span"); t1.className = "t"; t1.textContent = `Run ${l.idx + 1}: ${fmtKm(l.km)} km`;
     const pend = l.pending && l.verdict !== "back";
     const pill = document.createElement("span"); pill.className = "pill " + (pend ? "pend" : l.verdict); pill.textContent = pend ? "Morning check" : VTEXT[l.verdict];
     const s = document.createElement("span"); s.className = "s"; s.style.gridColumn = "1 / -1";
-    s.textContent = `${fmtDay(l.date)}, target ${fmtKm(l.target)} km.${l.sec > 0 ? ` Time ${fmtDur(l.sec)}, pace ${fmtPace(paceOf(l))} /km.` : ""} Pain during ${l.during}/10, next morning ${l.morning == null ? "not yet" : l.morning + "/10"}${l.flag ? ", bone pain or limping" : ""}.`;
-    row.append(t1, pill, s);
-    if (j === 0){ const del = document.createElement("button"); del.className = "danger"; del.style.gridColumn = "1 / -1"; del.style.textAlign = "left"; del.textContent = "Delete this run";
-      del.onclick = () => { if (confirmDelete(del)) { run.logs = run.logs.filter(x => x.id !== l.id); saveRun(); renderRun(); } }; row.appendChild(del); }
-    lg.appendChild(row);
+    s.textContent = `${fmtDay(l.date)}. Target ${fmtKm(l.target)} km.${l.sec > 0 ? ` Time ${fmtDur(l.sec)}, pace ${fmtPace(paceOf(l))} /km.` : ""} Pain during ${l.during}/10, next morning ${l.morning == null ? "not yet" : l.morning + "/10"}${l.flag ? ", bone pain or limping" : ""}. Tap to edit.`;
+    row.append(t1, pill, s); row.onclick = () => openRunPage(l.idx); lg.appendChild(row);
   });
 }
 
-const paceOf = l => l.sec > 0 && l.km > 0 ? l.sec / l.km : null;
-const fmtPace = s => { if (!(s > 0)) return "–"; s = Math.round(s); return Math.floor(s/60) + ":" + pad(s % 60); };
-const fmtDur = s => { s = Math.round(s); const h = Math.floor(s/3600), m = Math.floor(s%3600/60); return h ? h + ":" + pad(m) + ":" + pad(s%60) : m + ":" + pad(s%60); };
 function renderPace(st){
   const box = $("rPace"), timed = st.logs.filter(l => paceOf(l));
   box.innerHTML = "";
@@ -836,7 +904,6 @@ function renderPace(st){
   [["Latest", fmtPace(paceOf(last)), fmtKm(last.km) + " km"], ["Best", fmtPace(paceOf(best)), fmtKm(best.km) + " km"], ["Average", fmtPace(totS / totK), "per km"]].forEach(([a, b, c]) => {
     const d = document.createElement("div"); const s1 = document.createElement("span"); s1.textContent = a; const s2 = document.createElement("b"); s2.textContent = b; const s3 = document.createElement("em"); s3.textContent = c; d.append(s1, s2, s3); stats.appendChild(d); });
   box.appendChild(stats);
-  // trend: compare the older half and newer half of your last 8 timed runs
   const card = document.createElement("div"); card.className = "card trend";
   const h4 = document.createElement("h4"), p = document.createElement("p");
   if (timed.length < 3){ h4.textContent = "Trend coming soon"; p.textContent = `Log ${3 - timed.length} more timed run${3 - timed.length > 1 ? "s" : ""} to see whether your cardio is improving.`; }
@@ -851,7 +918,6 @@ function renderPace(st){
     p.textContent += " Compares your last " + rec.length + " timed runs, older half vs newer half.";
   }
   card.append(h4, p); box.appendChild(card);
-  // chart: pace line (faster = higher) over distance bars
   if (timed.length >= 2){
     const wrap = document.createElement("div"); wrap.className = "pchart"; box.appendChild(wrap);
     const W = Math.max(300, wrap.clientWidth || box.clientWidth || 360), H = 170, pl = 38, pr = 8, pt = 12, pb = 20;
@@ -863,35 +929,51 @@ function renderPace(st){
     [lo, hi].forEach(v => { s += `<line x1="${pl}" x2="${W - pr}" y1="${yp(v).toFixed(1)}" y2="${yp(v).toFixed(1)}" stroke="var(--line)" stroke-dasharray="3 3"/><text x="${pl - 5}" y="${(yp(v) + 4).toFixed(1)}" text-anchor="end" font-size="10" fill="var(--steel)" font-family="Barlow, sans-serif">${fmtPace(v)}</text>`; });
     s += `<polyline fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" points="${timed.map((l, i) => xs(i).toFixed(1) + "," + yp(paceOf(l)).toFixed(1)).join(" ")}"/>`;
     timed.forEach((l, i) => { s += `<circle cx="${xs(i).toFixed(1)}" cy="${yp(paceOf(l)).toFixed(1)}" r="4" fill="var(--plate)" stroke="var(--ink)" stroke-width="1.5"/>`; });
-    s += `<text x="${pl}" y="${H - 5}" font-size="10" fill="var(--steel)" font-family="Barlow, sans-serif">${fmtDay(timed[0].date).replace(/^\w+,?\s*/, "")}</text><text x="${W - pr}" y="${H - 5}" text-anchor="end" font-size="10" fill="var(--steel)" font-family="Barlow, sans-serif">${fmtDay(last.date).replace(/^\w+,?\s*/, "")}</text></svg>`;
+    s += `<text x="${pl}" y="${H - 5}" font-size="10" fill="var(--steel)" font-family="Barlow, sans-serif">Run ${timed[0].idx + 1}</text><text x="${W - pr}" y="${H - 5}" text-anchor="end" font-size="10" fill="var(--steel)" font-family="Barlow, sans-serif">Run ${last.idx + 1}</text></svg>`;
     wrap.innerHTML = s + '<div class="cap" style="display:flex;justify-content:space-between;font-size:13px;color:var(--steel);margin-top:4px"><span>Line: pace per km (higher is faster)</span><span>Bars: distance</span></div>';
   }
 }
 let paceResize = null;
 window.addEventListener("resize", () => { clearTimeout(paceResize); paceResize = setTimeout(() => { if (mode === "run" && !$("runHome").classList.contains("hidden")) renderRun(); }, 200); });
-function confirmDelete(btn){ if (btn.dataset.armed) return true; btn.dataset.armed = "1"; btn.textContent = "Tap again to delete"; setTimeout(() => { btn.dataset.armed = ""; btn.textContent = "Delete this run"; }, 3000); return false; }
-/* log form */
+
+/* run page: view, log or edit any run, with previous / next */
 let form = null;
-function openRunForm(){
-  const st = runStatus(), tgt = st.done ? 10 : st.next.km;
-  form = { during: null, morning: null };
-  $("rfTitle").textContent = st.done ? "Extra run" : `Run ${st.logs.length + 1}`;
-  $("rfKm").value = fmtKm(tgt); $("rfTarget").textContent = `Target ${fmtKm(tgt)} km. Enter what you actually ran, more or less. Your next target updates from it.`;
-  $("rfDate").value = todayISO(); $("rfDate").max = todayISO(); $("rfFlag").checked = false;
-  $("rfMin").value = ""; $("rfSec").value = ""; updateFormPace();
-  drawFormPain();
-  $("runHome").classList.add("hidden"); $("modeBar").classList.add("hidden"); $("runForm").classList.remove("hidden"); window.scrollTo(0, 0);
+function openRunPage(idx){
+  const st = runStatus(), proj = st.done ? [] : projection(st), n = st.logs.length;
+  idx = Math.max(0, Math.min(idx, n + Math.max(proj.length, 1) - 1));
+  const log = idx < n ? st.logs[idx] : null;
+  form = { idx, id: log ? log.id : null, during: log ? log.during : null, morning: log ? log.morning : null };
+  $("rfTitle").textContent = "Run " + (idx + 1);
+  const future = idx > n;
+  $("rfFuture").classList.toggle("hidden", !future); $("rfFields").classList.toggle("hidden", future);
+  if (future){
+    const p = proj[idx - n];
+    $("rfState").textContent = "Planned";
+    $("rfFutTitle").textContent = p ? `Planned: ${fmtKm(p.km)} km` : "Planned";
+    $("rfFutText").textContent = `Week ${weekOfRun(idx)}${p && p.kind === "easy" ? ", an easier week" : ""}. This target updates as you log earlier runs. Log Run ${n + 1} first.`;
+  } else {
+    const tgt = log ? log.target : (st.done ? 10 : st.next.km);
+    $("rfState").textContent = log ? ("Logged " + fmtDay(log.date)) : "Up next";
+    $("rfKm").value = fmtKm(log ? log.km : tgt);
+    $("rfTarget").textContent = log ? `Target for this run was ${fmtKm(tgt)} km. Changes here update all later targets.` : `Target ${fmtKm(tgt)} km. Enter what you actually ran, more or less. Your next target updates from it.`;
+    $("rfFlag").checked = !!(log && log.flag);
+    $("rfMin").value = log && log.sec ? Math.floor(log.sec / 60) : ""; $("rfSec").value = log && log.sec ? pad(log.sec % 60) : "";
+    $("rfSave").textContent = log ? "Save changes" : "Save run";
+    $("rfDelete").classList.toggle("hidden", !log); $("rfDelete").textContent = "Delete this run"; $("rfDelete").dataset.armed = "";
+    updateFormPace(); drawFormPain();
+  }
+  $("rfPrev").disabled = idx === 0; $("rfNext").disabled = idx >= n + proj.length - 1;
+  $("runHome").classList.add("hidden"); $("modeBar").classList.add("hidden"); $("weekWrap").classList.add("hidden"); $("runForm").classList.remove("hidden"); window.scrollTo(0, 0);
 }
+function openRunForm(){ openRunPage(runStatus().logs.length); }
 function drawFormPain(){
   painButtons($("rfDuring"), form.during, v => { form.during = v; drawFormPain(); });
   painButtons($("rfMorning"), form.morning, v => { form.morning = v; drawFormPain(); });
-  $("rfSave").disabled = form.during == null; $("rfSave").style.opacity = form.during == null ? .5 : 1;
-  $("rfSave").textContent = form.during == null ? "Pick your pain score to save" : "Save run";
+  const need = form.during == null;
+  $("rfSave").style.opacity = need ? .5 : 1;
+  if (need) $("rfSave").textContent = "Pick your pain score to save"; else $("rfSave").textContent = form.id ? "Save changes" : "Save run";
 }
-function closeRunForm(){ $("runForm").classList.add("hidden"); $("modeBar").classList.remove("hidden"); $("runHome").classList.remove("hidden"); renderRun(); window.scrollTo(0, 0); }
-$("rfMinus").onclick = () => { $("rfKm").value = (Math.max(0, (parseFloat($("rfKm").value) || 0) - 0.05)).toFixed(2); updateFormPace(); };
-$("rfPlus").onclick = () => { $("rfKm").value = ((parseFloat($("rfKm").value) || 0) + 0.05).toFixed(2); updateFormPace(); };
-$("rfBack").onclick = closeRunForm;
+function closeRunForm(){ $("runForm").classList.add("hidden"); $("modeBar").classList.remove("hidden"); $("weekWrap").classList.remove("hidden"); $("runHome").classList.remove("hidden"); renderRun(); window.scrollTo(0, 0); }
 function formSecs(){ const m = parseInt($("rfMin").value, 10) || 0, s = parseInt($("rfSec").value, 10) || 0; return m * 60 + Math.min(s, 59); }
 function updateFormPace(){
   const sec = formSecs(), km = parseFloat(String($("rfKm").value).replace(",", "."));
@@ -901,14 +983,25 @@ function updateFormPace(){
 }
 ["rfMin", "rfSec", "rfKm"].forEach(id => $(id).addEventListener("input", updateFormPace));
 $("rfSec").addEventListener("blur", () => { const v = parseInt($("rfSec").value, 10); if (!isNaN(v)) $("rfSec").value = pad(Math.min(v, 59)); updateFormPace(); });
+$("rfMinus").onclick = () => { $("rfKm").value = (Math.max(0, (parseFloat($("rfKm").value) || 0) - 0.05)).toFixed(2); updateFormPace(); };
+$("rfPlus").onclick = () => { $("rfKm").value = ((parseFloat($("rfKm").value) || 0) + 0.05).toFixed(2); updateFormPace(); };
+$("rfBack").onclick = closeRunForm;
 $("rLogBtn").onclick = openRunForm;
+$("rfPrev").onclick = () => openRunPage(form.idx - 1);
+$("rfNext").onclick = () => openRunPage(form.idx + 1);
 $("rfSave").onclick = () => {
   if (form.during == null) return;
   const km = parseFloat(String($("rfKm").value).replace(",", "."));
   if (!(km > 0)) { $("rfKm").focus(); return; }
-  const secT = formSecs();
-  run.logs.push({ id: Date.now(), date: $("rfDate").value || todayISO(), km: Math.round(km*100)/100, sec: secT > 0 ? secT : null, during: form.during, morning: form.morning, flag: $("rfFlag").checked });
+  const secT = formSecs(), data = { km: Math.round(km*100)/100, sec: secT > 0 ? secT : null, during: form.during, morning: form.morning, flag: $("rfFlag").checked };
+  if (form.id){ const L = run.logs.find(x => x.id === form.id); Object.assign(L, data); }
+  else run.logs.push(Object.assign({ id: Date.now(), date: todayISO() }, data));
   saveRun(); closeRunForm();
+};
+$("rfDelete").onclick = () => {
+  const b = $("rfDelete");
+  if (!b.dataset.armed){ b.dataset.armed = "1"; b.textContent = "Tap again to delete Run " + (form.idx + 1); setTimeout(() => { b.dataset.armed = ""; b.textContent = "Delete this run"; }, 3000); return; }
+  run.logs = run.logs.filter(x => x.id !== form.id); saveRun(); closeRunForm();
 };
 
 /* program switch */
@@ -921,7 +1014,64 @@ function setMode(m){
 }
 document.querySelectorAll("#modeSeg button").forEach(b => b.onclick = () => { setMode(b.dataset.m); window.scrollTo(0, 0); });
 
-function render(){ if (curDay) renderWork(); else { renderHome(); if(!$("hist").classList.contains("hidden")) renderHist(); } }
+
+/* ================= This week: what's left in each plan, pick in any order ================= */
+// Each plan describes its current week. To add a plan later, add one entry here.
+const PLANS = [
+  { id: "gym", name: "Gethin 84", week(){
+      const first = currentDayNum(), w = DAYS[first - 1].w, days = DAYS.filter(d => d.w === w), act = activeDayNum();
+      const items = days.map(d => {
+        const r = rec(d.n), done = !!(r && r.done), part = !done && dayProgress(d) > 0, rest = d.title === "Rest";
+        return { label: "Day " + d.n, sub: rest ? "rest, cardio" : d.title.replace(/\//g, ", ").toLowerCase(), state: done ? "done" : (d.n === act ? (part ? "doing part" : "doing") : (part ? "part" : "left")), rest,
+                 open: () => { setMode("gym"); openDay(d.n); } };
+      });
+      return { title: "Week " + w, items };
+  } },
+  { id: "run", name: "Run to 10 km", week(){
+      const st = runStatus(), proj = st.done ? [] : projection(st), w = weekOfRun(st.logs.length), from = (w - 1) * 3;
+      const items = [];
+      for (let i = from; i < from + 3; i++){
+        const l = st.logs[i], p = proj.find(x => x.idx === i);
+        if (l) items.push({ label: "Run " + (i + 1), sub: fmtKm(l.km) + " km", state: "done", tone: l.verdict, open: () => { setMode("run"); openRunPage(i); } });
+        else if (p) items.push({ label: "Run " + (i + 1), sub: fmtKm(p.km) + " km", state: i === st.logs.length ? "next" : "left", open: () => { setMode("run"); openRunPage(i); } });
+      }
+      return { title: "Week " + w + (EASY_WEEKS.includes(w) ? " (easier)" : ""), items };
+  } }
+];
+let weekOpen = true; try { weekOpen = localStorage.getItem("week-open") !== "0"; } catch(e) {}
+function renderWeekStrip(){
+  const box = $("weekWrap"); if (!box) return;
+  box.innerHTML = "";
+  const head = document.createElement("button"); head.className = "twhead"; head.setAttribute("aria-expanded", String(weekOpen));
+  const data = PLANS.map(p => ({ p, wk: p.week() }));
+  const left = data.reduce((a, x) => a + x.wk.items.filter(i => i.state !== "done").length, 0);
+  head.innerHTML = `<b>This week</b><span></span><i aria-hidden="true">${weekOpen ? "–" : "+"}</i>`;
+  head.querySelector("span").textContent = left ? `${left} left to pick from` : "Everything done";
+  head.onclick = () => { weekOpen = !weekOpen; try { localStorage.setItem("week-open", weekOpen ? "1" : "0"); } catch(e) {} renderWeekStrip(); };
+  box.appendChild(head);
+  if (!weekOpen) return;
+  data.forEach(({ p, wk }) => {
+    const sec = document.createElement("div"); sec.className = "twplan";
+    const n = wk.items.filter(i => i.state !== "done").length;
+    const h = document.createElement("div"); h.className = "twtitle";
+    const a = document.createElement("b"); a.textContent = p.name;
+    const b2 = document.createElement("span"); b2.textContent = `${wk.title}, ${n ? n + " left" : "all done"}`;
+    h.append(a, b2); sec.appendChild(h);
+    const grid = document.createElement("div"); grid.className = "twgrid" + (wk.items.length <= 3 ? " few" : "");
+    wk.items.forEach(it => {
+      const c = document.createElement("button"); c.className = "twchip " + it.state + (it.rest ? " rest" : "") + (it.tone ? " t-" + it.tone : "");
+      const l1 = document.createElement("span"); l1.className = "l"; l1.textContent = it.label;
+      const l2 = document.createElement("span"); l2.className = "s"; l2.textContent = it.sub;
+      const l3 = document.createElement("span"); l3.className = "m"; l3.textContent = it.state === "done" ? "Done" : (it.state === "doing part" ? "In progress" : (it.state === "doing" ? "Doing now" : (it.state === "part" ? "Started" : (it.state === "next" ? "Up next" : ""))));
+      c.append(l1, l2, l3);
+      c.setAttribute("aria-label", `${p.name}, ${it.label}, ${it.sub}${l3.textContent ? ", " + l3.textContent : ""}`);
+      c.onclick = it.open; grid.appendChild(c);
+    });
+    sec.appendChild(grid); box.appendChild(sec);
+  });
+}
+
+function render(){ renderWeekStrip(); if (curDay) renderWork(); else { renderHome(); if(!$("hist").classList.contains("hidden")) renderHist(); } }
 setMode(mode);
 connect();
 </script>
