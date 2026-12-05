@@ -193,6 +193,7 @@ details.card[open] summary::after{content:"–"}
 .stepper input{height:56px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-align:center;font-family:var(--cond);font-weight:800;font-size:32px;min-width:0;width:100%}
 .field input[type=date]{height:48px;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:0 12px;width:100%}
 .check{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.field label.check{display:flex;font-weight:500}
 .check input{width:22px;height:22px;margin-top:1px;accent-color:var(--back);flex:none}
 .note{font-size:14px;color:var(--steel)}
 .danger{background:none;border:0;color:var(--back);font-weight:600;padding:10px 0;font-size:14px}
@@ -202,6 +203,19 @@ details.card[open] summary::after{content:"–"}
 .fc b{display:block;font-family:var(--cond);font-weight:700;font-size:22px;white-space:nowrap;line-height:1.15;margin-top:2px}
 .fc em{display:block;font-style:normal;font-size:12px;color:var(--steel);margin-top:2px}
 .timer:not(.on){visibility:hidden}
+.timein{display:grid;grid-template-columns:1fr 18px 1fr;align-items:center;gap:6px}
+.timein input{height:56px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-align:center;font-family:var(--cond);font-weight:800;font-size:30px;min-width:0;width:100%}
+.timein span{text-align:center;font-family:var(--cond);font-weight:800;font-size:28px;color:var(--steel)}
+.paceout{font-family:var(--cond);font-weight:700;font-size:22px;margin:8px 0 0}
+.paceout small{font-family:var(--body);font-weight:500;font-size:14px;color:var(--steel)}
+.pstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.pstats div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px}
+.pstats span{display:block;font-size:13px;color:var(--steel)}
+.pstats b{display:block;font-family:var(--cond);font-weight:700;font-size:24px;line-height:1.1;white-space:nowrap}
+.pstats em{display:block;font-style:normal;font-size:12px;color:var(--steel)}
+.trend{border-left:5px solid var(--steel)}
+.trend.up{border-left-color:var(--go)} .trend.flat{border-left-color:var(--plate)} .trend.down{border-left-color:var(--rep)}
+.pchart svg{display:block;width:100%;height:auto}
 </style>
 </head>
 <body>
@@ -256,6 +270,10 @@ details.card[open] summary::after{content:"–"}
     <div id="rMorning"></div>
     <div id="rVerdict"></div>
     <div class="forecast" id="rForecast"></div>
+    <div class="sec" id="rPaceSec">
+      <div class="grid-head"><h3>Pace</h3><span id="rPaceSub"></span></div>
+      <div id="rPace"></div>
+    </div>
     <div class="sec">
       <div class="grid-head"><h3>Road to 10 km</h3><span id="rCount"></span></div>
       <div class="chart" id="rChart"></div>
@@ -284,6 +302,11 @@ details.card[open] summary::after{content:"–"}
       <label class="lbl" for="rfKm">Distance run (km)</label>
       <div class="stepper"><button id="rfMinus" aria-label="Minus 0.1 km">−</button><input id="rfKm" inputmode="decimal" aria-label="Distance in km"><button id="rfPlus" aria-label="Plus 0.1 km">+</button></div>
       <p class="hint" id="rfTarget"></p>
+    </div>
+    <div class="field">
+      <span class="lbl">Time (optional)</span>
+      <div class="timein"><input id="rfMin" inputmode="numeric" placeholder="min" aria-label="Minutes" maxlength="3"><span>:</span><input id="rfSec" inputmode="numeric" placeholder="sec" aria-label="Seconds" maxlength="2"></div>
+      <p class="paceout" id="rfPace"><small>Enter your time to see your pace per km.</small></p>
     </div>
     <div class="field">
       <label for="rfDate">Date</label>
@@ -782,6 +805,7 @@ function renderRun(){
     });
     pl2.appendChild(bx);
   });
+  renderPace(st);
   // log
   const lg = $("rLog"); lg.innerHTML = "";
   if (!st.logs.length) lg.innerHTML = '<p class="empty">No runs yet. After each run, log the distance and your pain score. Your next target updates from what you actually ran.</p>';
@@ -791,13 +815,60 @@ function renderRun(){
     const pend = l.pending && l.verdict !== "back";
     const pill = document.createElement("span"); pill.className = "pill " + (pend ? "pend" : l.verdict); pill.textContent = pend ? "Morning check" : VTEXT[l.verdict];
     const s = document.createElement("span"); s.className = "s"; s.style.gridColumn = "1 / -1";
-    s.textContent = `${fmtDay(l.date)}, target ${fmtKm(l.target)} km. Pain during ${l.during}/10, next morning ${l.morning == null ? "not yet" : l.morning + "/10"}${l.flag ? ", bone pain or limping" : ""}.`;
+    s.textContent = `${fmtDay(l.date)}, target ${fmtKm(l.target)} km.${l.sec > 0 ? ` Time ${fmtDur(l.sec)}, pace ${fmtPace(paceOf(l))} /km.` : ""} Pain during ${l.during}/10, next morning ${l.morning == null ? "not yet" : l.morning + "/10"}${l.flag ? ", bone pain or limping" : ""}.`;
     row.append(t1, pill, s);
     if (j === 0){ const del = document.createElement("button"); del.className = "danger"; del.style.gridColumn = "1 / -1"; del.style.textAlign = "left"; del.textContent = "Delete this run";
       del.onclick = () => { if (confirmDelete(del)) { run.logs = run.logs.filter(x => x.id !== l.id); saveRun(); renderRun(); } }; row.appendChild(del); }
     lg.appendChild(row);
   });
 }
+
+const paceOf = l => l.sec > 0 && l.km > 0 ? l.sec / l.km : null;
+const fmtPace = s => { if (!(s > 0)) return "–"; s = Math.round(s); return Math.floor(s/60) + ":" + pad(s % 60); };
+const fmtDur = s => { s = Math.round(s); const h = Math.floor(s/3600), m = Math.floor(s%3600/60); return h ? h + ":" + pad(m) + ":" + pad(s%60) : m + ":" + pad(s%60); };
+function renderPace(st){
+  const box = $("rPace"), timed = st.logs.filter(l => paceOf(l));
+  box.innerHTML = "";
+  if (!timed.length){ $("rPaceSub").textContent = ""; box.innerHTML = '<p class="empty" style="padding:8px 0">Add your time when you log a run. You\'ll see your pace per km here, and after 3 timed runs, whether your cardio is improving.</p>'; return; }
+  const last = timed[timed.length-1], best = timed.reduce((a, l) => paceOf(l) < paceOf(a) ? l : a), totS = timed.reduce((a, l) => a + l.sec, 0), totK = timed.reduce((a, l) => a + l.km, 0);
+  $("rPaceSub").textContent = timed.length + " timed run" + (timed.length > 1 ? "s" : "");
+  const stats = document.createElement("div"); stats.className = "pstats";
+  [["Latest", fmtPace(paceOf(last)), fmtKm(last.km) + " km"], ["Best", fmtPace(paceOf(best)), fmtKm(best.km) + " km"], ["Average", fmtPace(totS / totK), "per km"]].forEach(([a, b, c]) => {
+    const d = document.createElement("div"); const s1 = document.createElement("span"); s1.textContent = a; const s2 = document.createElement("b"); s2.textContent = b; const s3 = document.createElement("em"); s3.textContent = c; d.append(s1, s2, s3); stats.appendChild(d); });
+  box.appendChild(stats);
+  // trend: compare the older half and newer half of your last 8 timed runs
+  const card = document.createElement("div"); card.className = "card trend";
+  const h4 = document.createElement("h4"), p = document.createElement("p");
+  if (timed.length < 3){ h4.textContent = "Trend coming soon"; p.textContent = `Log ${3 - timed.length} more timed run${3 - timed.length > 1 ? "s" : ""} to see whether your cardio is improving.`; }
+  else {
+    const rec = timed.slice(-8), half = Math.floor(rec.length / 2), A = rec.slice(0, half), B = rec.slice(half);
+    const pa = A.reduce((a, l) => a + l.sec, 0) / A.reduce((a, l) => a + l.km, 0), pb = B.reduce((a, l) => a + l.sec, 0) / B.reduce((a, l) => a + l.km, 0);
+    const ka = A.reduce((a, l) => a + l.km, 0) / A.length, kb = B.reduce((a, l) => a + l.km, 0) / B.length;
+    const dp = Math.round(pb - pa), dk = Math.round((kb / ka - 1) * 100), secs = Math.abs(dp) + " s/km";
+    if (dp <= -5){ card.classList.add("up"); h4.textContent = "Cardio improving"; p.textContent = `You're ${secs} faster than a few runs ago` + (dk >= 10 ? `, even with runs ${dk}% longer. That's a strong sign of fitness.` : "."); }
+    else if (dp < 5){ card.classList.add(dk >= 10 ? "up" : "flat"); h4.textContent = dk >= 10 ? "Cardio improving" : "Holding steady"; p.textContent = dk >= 10 ? `Same pace (within ${Math.max(1, Math.abs(dp))} s/km) while your runs got ${dk}% longer. Holding pace over more distance means your fitness is building.` : "Your pace is steady. As the distance climbs, holding this pace is the goal."; }
+    else { card.classList.add(dk >= 10 ? "flat" : "down"); h4.textContent = dk >= 10 ? "Slower, but going further" : "Pace has slowed"; p.textContent = dk >= 10 ? `${secs} slower, but your runs are ${dk}% longer. Slowing a little on longer runs is normal.` : `${secs} slower than a few runs ago at similar distances. Could be tiredness, heat or a sore leg. Keep it easy and check your sleep and recovery.`; }
+    p.textContent += " Compares your last " + rec.length + " timed runs, older half vs newer half.";
+  }
+  card.append(h4, p); box.appendChild(card);
+  // chart: pace line (faster = higher) over distance bars
+  if (timed.length >= 2){
+    const wrap = document.createElement("div"); wrap.className = "pchart"; box.appendChild(wrap);
+    const W = Math.max(300, wrap.clientWidth || box.clientWidth || 360), H = 170, pl = 38, pr = 8, pt = 12, pb = 20;
+    const ps = timed.map(paceOf), lo = Math.min(...ps), hi = Math.max(...ps), span = Math.max(30, hi - lo), top = lo - span * 0.15, bot = hi + span * 0.15;
+    const mk = Math.max(...timed.map(l => l.km)), n = timed.length, xs = i => pl + (n === 1 ? (W - pl - pr) / 2 : i * (W - pl - pr) / (n - 1));
+    const yp = v => pt + (v - top) / (bot - top) * (H - pt - pb), bw = Math.min(18, (W - pl - pr) / n * 0.6);
+    let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Pace per km for ${n} timed runs, with distance bars.">`;
+    timed.forEach((l, i) => { const bh = l.km / mk * (H - pt - pb) * 0.45; s += `<rect x="${(xs(i) - bw/2).toFixed(1)}" y="${(H - pb - bh).toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="2" fill="var(--line)"/>`; });
+    [lo, hi].forEach(v => { s += `<line x1="${pl}" x2="${W - pr}" y1="${yp(v).toFixed(1)}" y2="${yp(v).toFixed(1)}" stroke="var(--line)" stroke-dasharray="3 3"/><text x="${pl - 5}" y="${(yp(v) + 4).toFixed(1)}" text-anchor="end" font-size="10" fill="var(--steel)" font-family="Barlow, sans-serif">${fmtPace(v)}</text>`; });
+    s += `<polyline fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" points="${timed.map((l, i) => xs(i).toFixed(1) + "," + yp(paceOf(l)).toFixed(1)).join(" ")}"/>`;
+    timed.forEach((l, i) => { s += `<circle cx="${xs(i).toFixed(1)}" cy="${yp(paceOf(l)).toFixed(1)}" r="4" fill="var(--plate)" stroke="var(--ink)" stroke-width="1.5"/>`; });
+    s += `<text x="${pl}" y="${H - 5}" font-size="10" fill="var(--steel)" font-family="Barlow, sans-serif">${fmtDay(timed[0].date).replace(/^\w+,?\s*/, "")}</text><text x="${W - pr}" y="${H - 5}" text-anchor="end" font-size="10" fill="var(--steel)" font-family="Barlow, sans-serif">${fmtDay(last.date).replace(/^\w+,?\s*/, "")}</text></svg>`;
+    wrap.innerHTML = s + '<div class="cap" style="display:flex;justify-content:space-between;font-size:13px;color:var(--steel);margin-top:4px"><span>Line: pace per km (higher is faster)</span><span>Bars: distance</span></div>';
+  }
+}
+let paceResize = null;
+window.addEventListener("resize", () => { clearTimeout(paceResize); paceResize = setTimeout(() => { if (mode === "run" && !$("runHome").classList.contains("hidden")) renderRun(); }, 200); });
 function confirmDelete(btn){ if (btn.dataset.armed) return true; btn.dataset.armed = "1"; btn.textContent = "Tap again to delete"; setTimeout(() => { btn.dataset.armed = ""; btn.textContent = "Delete this run"; }, 3000); return false; }
 /* log form */
 let form = null;
@@ -807,6 +878,7 @@ function openRunForm(){
   $("rfTitle").textContent = st.done ? "Extra run" : `Run ${st.logs.length + 1}`;
   $("rfKm").value = fmtKm(tgt); $("rfTarget").textContent = `Target ${fmtKm(tgt)} km. Enter what you actually ran, more or less. Your next target updates from it.`;
   $("rfDate").value = todayISO(); $("rfDate").max = todayISO(); $("rfFlag").checked = false;
+  $("rfMin").value = ""; $("rfSec").value = ""; updateFormPace();
   drawFormPain();
   $("runHome").classList.add("hidden"); $("modeBar").classList.add("hidden"); $("runForm").classList.remove("hidden"); window.scrollTo(0, 0);
 }
@@ -817,15 +889,25 @@ function drawFormPain(){
   $("rfSave").textContent = form.during == null ? "Pick your pain score to save" : "Save run";
 }
 function closeRunForm(){ $("runForm").classList.add("hidden"); $("modeBar").classList.remove("hidden"); $("runHome").classList.remove("hidden"); renderRun(); window.scrollTo(0, 0); }
-$("rfMinus").onclick = () => { $("rfKm").value = (Math.max(0, (parseFloat($("rfKm").value) || 0) - 0.05)).toFixed(2); };
-$("rfPlus").onclick = () => { $("rfKm").value = ((parseFloat($("rfKm").value) || 0) + 0.05).toFixed(2); };
+$("rfMinus").onclick = () => { $("rfKm").value = (Math.max(0, (parseFloat($("rfKm").value) || 0) - 0.05)).toFixed(2); updateFormPace(); };
+$("rfPlus").onclick = () => { $("rfKm").value = ((parseFloat($("rfKm").value) || 0) + 0.05).toFixed(2); updateFormPace(); };
 $("rfBack").onclick = closeRunForm;
+function formSecs(){ const m = parseInt($("rfMin").value, 10) || 0, s = parseInt($("rfSec").value, 10) || 0; return m * 60 + Math.min(s, 59); }
+function updateFormPace(){
+  const sec = formSecs(), km = parseFloat(String($("rfKm").value).replace(",", "."));
+  const el = $("rfPace"); el.innerHTML = "";
+  if (sec > 0 && km > 0){ el.textContent = fmtPace(sec / km) + " /km "; const sm = document.createElement("small"); sm.textContent = `for ${fmtKm(km)} km in ${fmtDur(sec)}`; el.appendChild(sm); }
+  else { const sm = document.createElement("small"); sm.textContent = "Enter your time to see your pace per km."; el.appendChild(sm); }
+}
+["rfMin", "rfSec", "rfKm"].forEach(id => $(id).addEventListener("input", updateFormPace));
+$("rfSec").addEventListener("blur", () => { const v = parseInt($("rfSec").value, 10); if (!isNaN(v)) $("rfSec").value = pad(Math.min(v, 59)); updateFormPace(); });
 $("rLogBtn").onclick = openRunForm;
 $("rfSave").onclick = () => {
   if (form.during == null) return;
   const km = parseFloat(String($("rfKm").value).replace(",", "."));
   if (!(km > 0)) { $("rfKm").focus(); return; }
-  run.logs.push({ id: Date.now(), date: $("rfDate").value || todayISO(), km: Math.round(km*100)/100, during: form.during, morning: form.morning, flag: $("rfFlag").checked });
+  const secT = formSecs();
+  run.logs.push({ id: Date.now(), date: $("rfDate").value || todayISO(), km: Math.round(km*100)/100, sec: secT > 0 ? secT : null, during: form.during, morning: form.morning, flag: $("rfFlag").checked });
   saveRun(); closeRunForm();
 };
 
