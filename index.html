@@ -268,6 +268,21 @@ details.card[open] summary::after{content:"–"}
 .twchip.doing .s{color:var(--plate-ink);opacity:.8}
 .twchip.doing.part{box-shadow:none}
 .twchip.doing .m{color:var(--plate-ink)}
+.ex{position:relative}
+.ex:not(.simple) h4,.ex:not(.simple) .det{padding-right:46px}
+.rmv{position:absolute;top:8px;right:8px;min-width:40px;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--steel);font-size:22px;line-height:1;padding:0 8px}
+.rmv.inl{position:static;flex:none;height:48px;margin-right:2px}
+.rmv.armed{background:var(--back);border-color:var(--back);color:#fff;font-size:14px;font-weight:600}
+.removed{margin-top:10px}
+.rmhead{font-family:var(--cond);font-weight:700;font-size:18px;color:var(--steel);margin:16px 0 4px}
+.rmrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);color:var(--steel)}
+.secondary.sm{padding:8px 12px;font-size:14px;border-radius:10px;min-height:40px}
+.twweeks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:0 0 8px}
+.twwk{height:36px;border:1px solid var(--line);border-radius:9px;background:var(--surface);font-family:var(--cond);font-weight:700;font-size:16px;color:var(--steel);padding:0}
+.twwk.done{background:var(--go);border-color:var(--go);color:#fff}
+.twwk.cur{border:2px solid var(--plate);color:var(--ink)}
+.twwk.view{outline:2px solid var(--ink);outline-offset:1px}
+.twchip.opt .m{color:var(--steel);font-weight:500}
 .timer:not(.on){visibility:hidden}
 .timein{display:grid;grid-template-columns:1fr 18px 1fr;align-items:center;gap:6px}
 .timein input{height:56px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-align:center;font-family:var(--cond);font-weight:800;font-size:30px;min-width:0;width:100%}
@@ -324,6 +339,7 @@ details.card[open] summary::after{content:"–"}
     <div class="bar"><button class="iconbtn" id="backBtn" aria-label="Back to program"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="barTitle"></h2></div>
     <div class="dayhead"><p class="k" id="wkTitle"></p><p id="wkSub"></p><div class="prog"><div id="progBar"></div></div><div class="restrow"><span>Rest between sets</span><div class="seg sm restSeg" id="restSegW"><button data-v="0">Off</button><button data-v="45">45s</button><button data-v="60">60s</button><button data-v="90">90s</button><button data-v="120">2m</button><button data-v="180">3m</button></div></div></div>
     <div id="exList"></div>
+    <div id="removedBox" class="removed"></div>
     <button class="primary finish" id="finishBtn">Finish day</button>
     <div class="navdays"><button class="secondary" id="prevDay">Previous day</button><button class="secondary" id="nextDay">Next day</button></div>
   </section>
@@ -420,20 +436,32 @@ function itemRec(r, i, it){
   if (!r.items[i]) r.items[i] = { checked:false, sets: it.sets.map(s => ({ w:"", r:"", d:false })) };
   return r.items[i];
 }
+function isRemoved(r, i){ return !!(r && r.removed && r.removed.includes(i)); }
 function dayProgress(d){
   const r = rec(d.n); if (!r) return 0;
   let tot=0, got=0;
-  d.items.forEach((it,i)=>{ const ir=r.items[i];
+  d.items.forEach((it,i)=>{ const ir=r.items[i]; if (isRemoved(r,i)) return;
     if (it.sets.length){ tot+=it.sets.length; if(ir) got+=ir.sets.filter(s=>s.d).length; }
     else { tot+=1; if(ir&&ir.checked) got+=1; } });
   return tot? got/tot : 0;
 }
-function currentDayNum(){ for (const d of DAYS){ const r=rec(d.n); if(!r||!r.done) return d.n; } return 84; }
+const isWorkDay = d => d.title !== "Rest";
+// A week is done when all its workout days are done; rest (cardio) days are optional.
+function weekDone(w){ return DAYS.filter(d => d.w === w && isWorkDay(d)).every(d => { const r = rec(d.n); return r && r.done; }); }
+function currentWeek(){ for (let w = 1; w <= 12; w++) if (!weekDone(w)) return w; return 12; }
+function currentDayNum(){
+  const w = currentWeek();
+  const d = DAYS.find(d => d.w === w && isWorkDay(d) && !(rec(d.n) && rec(d.n).done));
+  return d ? d.n : 84;
+}
 // The day you're doing now: the unfinished day in this week you last worked on, else the first unfinished day.
 function activeDayNum(){
   const first = currentDayNum(), w = DAYS[first-1].w;
   let best = null, bt = 0;
   DAYS.filter(d => d.w === w).forEach(d => { const r = rec(d.n); if (r && !r.done && dayProgress(d) > 0 && (r.updatedAt||0) > bt){ bt = r.updatedAt||0; best = d.n; } });
+  // a day you picked in "This week" wins unless you've since worked on another day
+  const pk = state.settings.pick;
+  if (pk && pk.n && !(rec(pk.n) && rec(pk.n).done) && DAYS[pk.n-1].w === w && (pk.at||0) >= bt) return pk.n;
   return best || first;
 }
 
@@ -586,6 +614,7 @@ function renderWork(){
   let groupEl = null, groupKey = null;
   d.items.forEach((it,i)=>{
     const ir = r.items[i];
+    if (isRemoved(r, i)) return;
     let parent = list;
     if (it.group){
       if (it.group !== groupKey){ groupKey = it.group; groupEl = document.createElement("div"); groupEl.className="group";
@@ -593,6 +622,8 @@ function renderWork(){
       parent = groupEl;
     } else { groupKey = null; }
     const card = document.createElement("div"); card.className="ex"; card.dataset.i=i;
+    const rm=document.createElement("button"); rm.className="rmv"+(armedRemove===i?" armed":""); rm.dataset.act="remove";
+    rm.textContent = armedRemove===i ? "Remove?" : "×"; rm.setAttribute("aria-label", armedRemove===i ? `Tap again to remove ${it.name} from this day` : `Remove ${it.name} from this day`);
     if (!it.sets.length){
       card.classList.add("simple");
       const h=document.createElement("h4"); h.textContent=it.name;
@@ -601,9 +632,9 @@ function renderWork(){
       const c=document.createElement("button"); c.className="chk"; c.dataset.act="item"; c.innerHTML=CHECK;
       const on = !!(ir && ir.checked); c.setAttribute("aria-pressed",String(on)); c.setAttribute("aria-label",`Mark ${it.name} done`);
       if (on) card.classList.add("complete");
-      card.append(wrap,c); parent.appendChild(card); return;
+      rm.classList.add("inl"); card.append(wrap,rm,c); parent.appendChild(card); return;
     }
-    const h=document.createElement("h4"); h.textContent=it.name; card.appendChild(h);
+    const h=document.createElement("h4"); h.textContent=it.name; card.appendChild(rm); card.appendChild(h);
     const p=document.createElement("p"); p.className="det"; p.textContent=it.detail; card.appendChild(p);
     const last = lastFor(it.name, d.n);
     if (last){ const l=document.createElement("p"); l.className="last"; l.innerHTML="Last time (Day "+last.n+"): <b></b>"; l.querySelector("b").textContent=last.sets.map(fmtSet).join(",  "); card.appendChild(l); }
@@ -632,6 +663,17 @@ function renderWork(){
     if (allDone) card.classList.add("complete");
     parent.appendChild(card);
   });
+  const rb = $("removedBox"); rb.innerHTML = "";
+  const gone = (r.removed || []).filter(i => d.items[i]).sort((a,b)=>a-b);
+  if (gone.length){
+    const h = document.createElement("p"); h.className = "rmhead"; h.textContent = `Removed from Day ${d.n} (${gone.length})`; rb.appendChild(h);
+    gone.forEach(i => { const row = document.createElement("div"); row.className = "rmrow";
+      const nm = document.createElement("span"); nm.textContent = d.items[i].name;
+      const b = document.createElement("button"); b.className = "secondary sm"; b.textContent = "Restore"; b.setAttribute("aria-label", "Restore " + d.items[i].name);
+      b.onclick = () => { const R = ensureRec(curDay); R.removed = (R.removed || []).filter(x => x !== i); touch(curDay); renderWork(); };
+      row.append(nm, b); rb.appendChild(row); });
+    if (gone.length > 1){ const all = document.createElement("button"); all.className = "addset"; all.textContent = "Restore all"; all.onclick = () => { const R = ensureRec(curDay); R.removed = []; touch(curDay); renderWork(); }; rb.appendChild(all); }
+  }
   updateProgress(); syncRestSegs();
   const R = rec(curDay);
   $("finishBtn").textContent = R && R.done ? "Day finished. Mark as not done" : "Finish day";
@@ -654,6 +696,12 @@ $("exList").addEventListener("input", e=>{
 $("exList").addEventListener("click", e=>{
   const btn=e.target.closest("button[data-act]"); if(!btn) return;
   const card=btn.closest(".ex"); const i=+card.dataset.i; const d=DAYS[curDay-1]; const it=d.items[i];
+  if (btn.dataset.act==="remove"){
+    if (armedRemove!==i){ armedRemove=i; clearTimeout(armT); armT=setTimeout(()=>{ armedRemove=null; if(curDay) { const y=window.scrollY; renderWork(); window.scrollTo(0,y); } },3000); const y=window.scrollY; renderWork(); window.scrollTo(0,y); return; }
+    armedRemove=null; clearTimeout(armT);
+    const R=ensureRec(curDay); R.removed=(R.removed||[]).filter(x=>x!==i).concat([i]); touch(curDay);
+    const y=window.scrollY; renderWork(); window.scrollTo(0,y); return;
+  }
   const r=ensureRec(curDay), ir=itemRec(r,i,it);
   const act=btn.dataset.act;
   if (act==="item"){ ir.checked=!ir.checked; }
@@ -674,11 +722,12 @@ $("exList").addEventListener("click", e=>{
   touch(curDay);
   const y=window.scrollY; renderWork(); window.scrollTo(0,y);
 });
+let armedRemove=null, armT=null;
 function nextStep(i,j){
   const d=DAYS[curDay-1], r=rec(curDay);
   const it=d.items[i]; const ir=r.items[i];
   if (ir.sets.some((s,k)=>k>j && !s.d)) return `Next: ${it.name}, set ${j+2}`;
-  for (let k=i+1;k<d.items.length;k++){ const o=d.items[k]; if(o.sets.length) return "Next: "+o.name; }
+  for (let k=i+1;k<d.items.length;k++){ const o=d.items[k]; if(o.sets.length && !isRemoved(r,k)) return "Next: "+o.name; }
   return "Last lift done. Cardio next.";
 }
 $("finishBtn").onclick=()=>{ const r=ensureRec(curDay); r.done=!r.done; if(r.done) r.completedAt=Date.now(); touch(curDay);
@@ -1019,13 +1068,18 @@ document.querySelectorAll("#modeSeg button").forEach(b => b.onclick = () => { se
 // Each plan describes its current week. To add a plan later, add one entry here.
 const PLANS = [
   { id: "gym", name: "Gethin 84", week(){
-      const first = currentDayNum(), w = DAYS[first - 1].w, days = DAYS.filter(d => d.w === w), act = activeDayNum();
+      const cw = currentWeek(), w = gymView || cw, days = DAYS.filter(d => d.w === w), act = activeDayNum();
       const items = days.map(d => {
-        const r = rec(d.n), done = !!(r && r.done), part = !done && dayProgress(d) > 0, rest = d.title === "Rest";
-        return { label: "Day " + d.n, sub: rest ? "rest, cardio" : d.title.replace(/\//g, ", ").toLowerCase(), state: done ? "done" : (d.n === act ? (part ? "doing part" : "doing") : (part ? "part" : "left")), rest,
-                 open: () => { setMode("gym"); openDay(d.n); } };
+        const r = rec(d.n), done = !!(r && r.done), part = !done && dayProgress(d) > 0, rest = !isWorkDay(d);
+        const st = done ? "done" : (d.n === act ? (part ? "doing part" : "doing") : (part ? "part" : (rest ? "opt" : "left")));
+        return { label: "Day " + d.n, sub: rest ? "rest, cardio" : d.title.replace(/\//g, ", ").toLowerCase(), state: st, rest, counts: !rest,
+                 open: () => {
+                   if (!done && w === cw && d.n !== act){ state.settings.pick = { n: d.n, at: Date.now() }; touch("settings"); setMode("gym"); return; }
+                   setMode("gym"); openDay(d.n); } };
       });
-      return { title: "Week " + w, items };
+      const left = days.filter(d => isWorkDay(d) && !(rec(d.n) && rec(d.n).done)).length;
+      return { title: "Week " + w + (w === cw || weekDone(w) ? "" : (w > cw ? ", coming up" : ", unfinished")), leftCount: left, leftWord: "workout",
+               items, nav: { count: 12, current: cw, view: w, done: weekDone, set: v => { gymView = v === cw ? null : v; renderWeekStrip(); } } };
   } },
   { id: "run", name: "Run to 10 km", week(){
       const st = runStatus(), proj = st.done ? [] : projection(st), w = weekOfRun(st.logs.length), from = (w - 1) * 3;
@@ -1038,31 +1092,45 @@ const PLANS = [
       return { title: "Week " + w + (EASY_WEEKS.includes(w) ? " (easier)" : ""), items };
   } }
 ];
+let gymView = null;
 let weekOpen = true; try { weekOpen = localStorage.getItem("week-open") !== "0"; } catch(e) {}
 function renderWeekStrip(){
   const box = $("weekWrap"); if (!box) return;
   box.innerHTML = "";
   const head = document.createElement("button"); head.className = "twhead"; head.setAttribute("aria-expanded", String(weekOpen));
   const data = PLANS.map(p => ({ p, wk: p.week() }));
-  const left = data.reduce((a, x) => a + x.wk.items.filter(i => i.state !== "done").length, 0);
+  const leftOf = wk => wk.leftCount != null ? wk.leftCount : wk.items.filter(i => i.state !== "done").length;
+  const left = data.filter(x => !x.wk.nav || x.wk.nav.view === x.wk.nav.current).reduce((a, x) => a + leftOf(x.wk), 0);
   head.innerHTML = `<b>This week</b><span></span><i aria-hidden="true">${weekOpen ? "–" : "+"}</i>`;
-  head.querySelector("span").textContent = left ? `${left} left to pick from` : "Everything done";
+  head.querySelector("span").textContent = left ? `${left} left. Tap a day to pick it` : "All caught up";
   head.onclick = () => { weekOpen = !weekOpen; try { localStorage.setItem("week-open", weekOpen ? "1" : "0"); } catch(e) {} renderWeekStrip(); };
   box.appendChild(head);
   if (!weekOpen) return;
   data.forEach(({ p, wk }) => {
     const sec = document.createElement("div"); sec.className = "twplan";
-    const n = wk.items.filter(i => i.state !== "done").length;
+    const n = leftOf(wk), word = wk.leftWord ? wk.leftWord + (n === 1 ? "" : "s") + " " : "";
     const h = document.createElement("div"); h.className = "twtitle";
     const a = document.createElement("b"); a.textContent = p.name;
-    const b2 = document.createElement("span"); b2.textContent = `${wk.title}, ${n ? n + " left" : "all done"}`;
+    const b2 = document.createElement("span"); b2.textContent = `${wk.title}, ${n ? n + " " + word + "left" : "all done"}`;
     h.append(a, b2); sec.appendChild(h);
+    if (wk.nav){
+      const nav = document.createElement("div"); nav.className = "twweeks"; nav.setAttribute("role", "group"); nav.setAttribute("aria-label", p.name + " weeks");
+      for (let w = 1; w <= wk.nav.count; w++){
+        const b = document.createElement("button"); const dn = wk.nav.done(w);
+        b.className = "twwk" + (dn ? " done" : "") + (w === wk.nav.current ? " cur" : "") + (w === wk.nav.view ? " view" : "");
+        b.textContent = dn ? "✓" + w : String(w);
+        b.setAttribute("aria-label", `Week ${w}${dn ? ", done" : ""}${w === wk.nav.current ? ", current week" : ""}`); b.setAttribute("aria-pressed", String(w === wk.nav.view));
+        b.onclick = () => wk.nav.set(w); nav.appendChild(b);
+      }
+      sec.appendChild(nav);
+      if (wk.nav.view !== wk.nav.current){ const back = document.createElement("button"); back.className = "addset"; back.textContent = `Back to week ${wk.nav.current}, your current week`; back.onclick = () => wk.nav.set(wk.nav.current); sec.appendChild(back); }
+    }
     const grid = document.createElement("div"); grid.className = "twgrid" + (wk.items.length <= 3 ? " few" : "");
     wk.items.forEach(it => {
       const c = document.createElement("button"); c.className = "twchip " + it.state + (it.rest ? " rest" : "") + (it.tone ? " t-" + it.tone : "");
       const l1 = document.createElement("span"); l1.className = "l"; l1.textContent = it.label;
       const l2 = document.createElement("span"); l2.className = "s"; l2.textContent = it.sub;
-      const l3 = document.createElement("span"); l3.className = "m"; l3.textContent = it.state === "done" ? "Done" : (it.state === "doing part" ? "In progress" : (it.state === "doing" ? "Doing now" : (it.state === "part" ? "Started" : (it.state === "next" ? "Up next" : ""))));
+      const l3 = document.createElement("span"); l3.className = "m"; l3.textContent = it.state === "done" ? "Done" : (it.state.startsWith("doing") && p.id === "gym" ? "Open ›" : (it.state === "part" ? "Started" : (it.state === "next" ? "Up next" : (it.state === "opt" ? "Optional" : ""))));
       c.append(l1, l2, l3);
       c.setAttribute("aria-label", `${p.name}, ${it.label}, ${it.sub}${l3.textContent ? ", " + l3.textContent : ""}`);
       c.onclick = it.open; grid.appendChild(c);
