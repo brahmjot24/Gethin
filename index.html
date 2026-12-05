@@ -318,11 +318,11 @@ details.card[open] summary::after{content:"–"}
       </div>
       <div class="grid-head"><h3>12 weeks</h3><span id="doneCount"></span></div>
       <div class="grid" id="grid"></div>
-      <div class="legend"><span><i style="background:var(--plate);border-color:var(--plate)"></i>Done</span><span><i style="box-shadow:inset 0 -3px 0 var(--plate)"></i>Started</span><span><i style="background:repeating-linear-gradient(135deg,var(--rest) 0 3px,transparent 3px 6px)"></i>Rest (cardio)</span></div>
+      <div class="legend"><span><i style="background:var(--plate);border-color:var(--plate)"></i>Done</span><span><i style="box-shadow:inset 0 -3px 0 var(--plate)"></i>Started</span><span><i style="background:repeating-linear-gradient(135deg,var(--rest) 0 3px,transparent 3px 6px)"></i>Active rest</span></div>
       <div class="sec">
         <h3>Week overview</h3>
         <div class="weeksel"><label for="weekPick" class="hidden">Week</label><select id="weekPick"></select></div>
-        <div class="wstats"><div class="wstat"><b id="wsW">0</b><span>workouts</span></div><div class="wstat"><b id="wsR">0</b><span>rest days</span></div><div class="wstat"><b id="wsD">0</b><span>done so far</span></div></div>
+        <div class="wstats"><div class="wstat"><b id="wsW">0</b><span>workouts</span></div><div class="wstat"><b id="wsR">0</b><span>active rest days</span></div><div class="wstat"><b id="wsD">0</b><span>done so far</span></div></div>
         <ul class="wdays" id="wDays"></ul>
       </div>
       <div class="sec">
@@ -426,7 +426,7 @@ let curDay = null;
 
 function isRestDay(d){ return d.title === "Rest"; }
 const BP = {leg:"legs"};
-function bodyParts(d){ if (isRestDay(d)) return []; return d.title.split("/").map(p=>BP[p.trim().toLowerCase()]||p.trim().toLowerCase()); }
+function bodyParts(d){ if (isRestDay(d)) return ["active","rest"]; return d.title.split("/").map(p=>BP[p.trim().toLowerCase()]||p.trim().toLowerCase()); }
 function rec(n){ return state.days[n] || null; }
 function ensureRec(n){
   if (!state.days[n]) state.days[n] = { n, done:false, items:{}, updatedAt:0 };
@@ -518,9 +518,9 @@ async function connect(){
 function renderHome(){
   const n = activeDayNum(), d = DAYS[n-1];
   $("heroNum").innerHTML = "<small>Day</small>"+n;
-  $("heroWhat").textContent = isRestDay(d) ? "Rest day" : d.title;
+  $("heroWhat").textContent = isRestDay(d) ? "Active rest" : d.title;
   const lifts = d.items.filter(i=>i.sets.length).length;
-  $("heroSub").textContent = isRestDay(d) ? "Cardio morning and evening, no lifting." : `Week ${d.w}, ${lifts} lifts plus cardio.`;
+  $("heroSub").textContent = isRestDay(d) ? "Optional cardio, no lifting." : `Week ${d.w}, ${lifts} lifts plus cardio.`;
   $("startBtn").textContent = isRestDay(d) ? "Open cardio checklist" : (rec(n) && dayProgress(d)>0 ? "Continue workout" : "Start workout");
   const g = $("grid"); g.innerHTML = "";
   let done = 0;
@@ -534,7 +534,7 @@ function renderHome(){
       if (isRestDay(day)) b.classList.add("rest");
       if (r && r.done){ b.classList.add("done"); done++; } else if (dayProgress(day)>0) b.classList.add("part");
       if (day.n===n) b.classList.add("cur");
-      b.setAttribute("aria-label", `Day ${day.n}, ${isRestDay(day)?"rest":day.title}${r&&r.done?", done":""}`);
+      b.setAttribute("aria-label", `Day ${day.n}, ${isRestDay(day)?"active rest":day.title}${r&&r.done?", done":""}`);
       g.appendChild(b);
     }
   }
@@ -555,7 +555,7 @@ function renderWeek(){
   const ul=$("wDays"); ul.innerHTML="";
   days.forEach(d=>{ const r=rec(d.n); const li=document.createElement("li"); const b=document.createElement("button"); b.dataset.n=d.n;
     const dn=document.createElement("span"); dn.className="dn"; dn.textContent="Day "+d.n;
-    const dt=document.createElement("span"); dt.className="dt"+(isRestDay(d)?" rest":""); dt.textContent=isRestDay(d)?"Rest (cardio)":d.title;
+    const dt=document.createElement("span"); dt.className="dt"+(isRestDay(d)?" rest":""); dt.textContent=isRestDay(d)?"Active rest":d.title;
     const st=document.createElement("span"); st.className="st";
     if(r&&r.done){ st.textContent="Done"; st.classList.add("ok"); } else if(dayProgress(d)>0) st.textContent=Math.round(dayProgress(d)*100)+"%";
     b.append(dn,dt,st); li.appendChild(b); ul.appendChild(li); });
@@ -608,8 +608,8 @@ function closeDay(){ curDay=null; stopTimer(); $("work").classList.add("hidden")
 function renderWork(){
   const d = DAYS[curDay-1]; const r = rec(curDay) || { items:{} }; const u = state.settings.unit;
   $("barTitle").textContent = `Day ${d.n}`;
-  $("wkTitle").textContent = isRestDay(d) ? "Rest day" : d.title;
-  $("wkSub").textContent = `Week ${d.w}` + (isRestDay(d) ? ". Cardio only today." : `. Weights in ${u}.`);
+  $("wkTitle").textContent = isRestDay(d) ? "Active rest" : d.title;
+  $("wkSub").textContent = `Week ${d.w}` + (isRestDay(d) ? ". Active rest: optional cardio." : `. Weights in ${u}.`);
   const list = $("exList"); list.innerHTML = "";
   let groupEl = null, groupKey = null;
   d.items.forEach((it,i)=>{
@@ -1072,7 +1072,7 @@ const PLANS = [
       const items = days.map(d => {
         const r = rec(d.n), done = !!(r && r.done), part = !done && dayProgress(d) > 0, rest = !isWorkDay(d);
         const st = done ? "done" : (d.n === act ? (part ? "doing part" : "doing") : (part ? "part" : (rest ? "opt" : "left")));
-        return { label: "Day " + d.n, sub: rest ? "rest, cardio" : d.title.replace(/\//g, ", ").toLowerCase(), state: st, rest, counts: !rest,
+        return { label: "Day " + d.n, sub: rest ? "active rest" : d.title.replace(/\//g, ", ").toLowerCase(), state: st, rest, counts: !rest,
                  open: () => {
                    if (!done && w === cw && d.n !== act){ state.settings.pick = { n: d.n, at: Date.now() }; touch("settings"); setMode("gym"); return; }
                    setMode("gym"); openDay(d.n); } };
