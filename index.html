@@ -132,10 +132,81 @@ button{cursor:pointer}
 .timer button{background:none;border:1px solid currentColor;color:inherit;border-radius:10px;height:42px;padding:0 12px;font-weight:600}
 .timer.over .t{color:var(--plate)}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
+/* program switch */
+.modebar{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line)}
+.modeseg{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+.modeseg button{flex:1;border:0;background:none;border-radius:9px;padding:9px 6px;font-family:var(--cond);font-weight:700;font-size:18px;color:var(--steel)}
+.modeseg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+/* running */
+:root{--go:#2D8A57;--rep:#B7800F;--back:#C2412D}
+:root[data-theme="dark"]{--go:#4DBB7F;--rep:#E3AC3A;--back:#EE6E57}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--go:#4DBB7F;--rep:#E3AC3A;--back:#EE6E57} }
+.rhero{padding:20px 0 6px}
+.rhero .km{font-family:var(--cond);font-weight:800;font-size:clamp(92px,28vw,140px);line-height:.82;letter-spacing:-.02em;margin:0}
+.rhero .km small{font-size:.3em;font-weight:600;color:var(--steel);letter-spacing:0;margin-left:.08em}
+.rhero .meta{font-family:var(--cond);font-size:24px;font-weight:600;margin:12px 0 2px}
+.rhero .due{color:var(--steel);margin:0 0 16px}
+.rhero .due b{color:var(--ink);font-weight:600}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0}
+.card h4{font-family:var(--cond);font-weight:700;font-size:21px;margin:0 0 4px}
+.card p{margin:0;color:var(--steel);font-size:15px}
+.verdict{border-left:5px solid var(--steel)}
+.verdict.go{border-left-color:var(--go)} .verdict.rep{border-left-color:var(--rep)} .verdict.back{border-left-color:var(--back)}
+.verdict h4 .dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.go .dot,.dot.go{background:var(--go)} .rep .dot,.dot.rep{background:var(--rep)} .back .dot,.dot.back{background:var(--back)}
+.dot.pend{background:var(--line)}
+.pain{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}
+.pain button{height:46px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-family:var(--cond);font-weight:700;font-size:20px;padding:0}
+.pain button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pain button.p-g{box-shadow:inset 0 -3px 0 var(--go)} .pain button.p-a{box-shadow:inset 0 -3px 0 var(--rep)} .pain button.p-r{box-shadow:inset 0 -3px 0 var(--back)}
+.painkey{display:flex;justify-content:space-between;font-size:12px;color:var(--steel);margin-top:6px}
+.chart{margin:8px 0 0}
+.chart svg{display:block;width:100%;height:auto}
+.chart .cap{display:flex;justify-content:space-between;font-size:13px;color:var(--steel);margin-top:4px}
+.rweek{margin:18px 0 0}
+.rweek h4{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--cond);font-weight:700;font-size:20px;margin:0 0 4px}
+.rweek h4 span{font-family:var(--body);font-weight:500;font-size:13px;color:var(--steel)}
+.rrow{display:grid;grid-template-columns:62px 1fr auto;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.rrow .n{font-family:var(--cond);font-weight:600;color:var(--steel)}
+.rrow .d{font-size:14px;color:var(--steel)}
+.rrow .k{font-family:var(--cond);font-weight:700;font-size:22px;text-align:right}
+.rrow.done .k{color:var(--steel)}
+.rrow.next{background:linear-gradient(90deg,color-mix(in srgb,var(--plate) 22%,transparent),transparent);border-radius:8px}
+.rrow.mile .k::after{content:" ★";color:var(--plate);font-size:16px}
+.loglist .row{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.loglist .t{font-family:var(--cond);font-weight:700;font-size:19px}
+.loglist .s{font-size:13px;color:var(--steel)}
+.pill{font-size:12px;font-weight:600;border-radius:6px;padding:2px 8px;color:#fff;align-self:center}
+.pill.go{background:var(--go)} .pill.rep{background:var(--rep)} .pill.back{background:var(--back)} .pill.pend{background:var(--steel)}
+.rules p{margin:6px 0;font-size:15px}
+.rules b{font-weight:600}
+details.card summary{cursor:pointer;font-family:var(--cond);font-weight:700;font-size:20px;list-style:none}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary::after{content:"+";float:right;color:var(--steel)}
+details.card[open] summary::after{content:"–"}
+/* log form */
+.field{margin:18px 0}
+.field label,.field .lbl{display:block;font-weight:600;margin-bottom:6px}
+.field .hint{color:var(--steel);font-size:14px;margin:2px 0 0}
+.stepper{display:grid;grid-template-columns:56px 1fr 56px;gap:8px}
+.stepper button{height:56px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:26px;font-weight:600}
+.stepper input{height:56px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-align:center;font-family:var(--cond);font-weight:800;font-size:32px;min-width:0;width:100%}
+.field input[type=date]{height:48px;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:0 12px;width:100%}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.check input{width:22px;height:22px;margin-top:1px;accent-color:var(--back);flex:none}
+.note{font-size:14px;color:var(--steel)}
+.danger{background:none;border:0;color:var(--back);font-weight:600;padding:10px 0;font-size:14px}
+.forecast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.fc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px}
+.fc span{display:block;font-size:13px;color:var(--steel)}
+.fc b{display:block;font-family:var(--cond);font-weight:700;font-size:22px;white-space:nowrap;line-height:1.15;margin-top:2px}
+.fc em{display:block;font-style:normal;font-size:12px;color:var(--steel);margin-top:2px}
+.timer:not(.on){visibility:hidden}
 </style>
 </head>
 <body>
 <div class="wrap">
+  <div class="modebar" id="modeBar"><div class="modeseg" id="modeSeg" role="group" aria-label="Program"><button data-m="gym" aria-pressed="true">Gethin 84</button><button data-m="run" aria-pressed="false">Run to 10 km</button></div></div>
   <!-- HOME -->
   <section id="home">
     <div class="tabs" role="tablist">
@@ -174,6 +245,64 @@ button{cursor:pointer}
     <div id="exList"></div>
     <button class="primary finish" id="finishBtn">Finish day</button>
     <div class="navdays"><button class="secondary" id="prevDay">Previous day</button><button class="secondary" id="nextDay">Next day</button></div>
+  </section>
+  <section id="runHome" class="hidden">
+    <div class="rhero">
+      <p class="km" id="rKm">1.0<small>km</small></p>
+      <p class="meta" id="rMeta"></p>
+      <p class="due" id="rDue"></p>
+      <button class="primary" id="rLogBtn">Log this run</button>
+    </div>
+    <div id="rMorning"></div>
+    <div id="rVerdict"></div>
+    <div class="forecast" id="rForecast"></div>
+    <div class="sec">
+      <div class="grid-head"><h3>Road to 10 km</h3><span id="rCount"></span></div>
+      <div class="chart" id="rChart"></div>
+    </div>
+    <details class="card rules" id="rRules">
+      <summary>Pain rules</summary>
+      <p>Rate your leg 0–10 during the run, and again the next morning. The app uses both to set your next run.</p>
+      <p><span class="dot go" style="display:inline-block;width:10px;height:10px;border-radius:50%"></span> <b>Green:</b> 0–2 during, 0 next morning. Move up to the next distance.</p>
+      <p><span class="dot rep" style="display:inline-block;width:10px;height:10px;border-radius:50%"></span> <b>Amber:</b> 3–4 during, or any pain still there next morning. Repeat the same distance.</p>
+      <p><span class="dot back" style="display:inline-block;width:10px;height:10px;border-radius:50%"></span> <b>Red:</b> 5+ at any point, sharp pinpoint pain on the bone, limping, or amber two runs in a row. Stop, drop back a week, and check with your physio.</p>
+      <p>Your target is your longest pain-free run plus 10%, never more than 0.4 km at once. Run further and the plan builds from that; run shorter and the target stays put.</p>
+      <p>Run at an easy, conversational pace. Keep at least one rest day between runs.</p>
+    </details>
+    <div class="sec">
+      <h3>Your plan</h3><p class="note" style="margin:4px 0 0">Updates after every run you log.</p>
+      <div id="rPlan"></div>
+    </div>
+    <div class="sec">
+      <h3>Run log</h3>
+      <div class="loglist" id="rLog"></div>
+    </div>
+  </section>
+  <section id="runForm" class="hidden">
+    <div class="bar"><button class="iconbtn" id="rfBack" aria-label="Back to running plan"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="rfTitle">Log run</h2></div>
+    <div class="field">
+      <label class="lbl" for="rfKm">Distance run (km)</label>
+      <div class="stepper"><button id="rfMinus" aria-label="Minus 0.1 km">−</button><input id="rfKm" inputmode="decimal" aria-label="Distance in km"><button id="rfPlus" aria-label="Plus 0.1 km">+</button></div>
+      <p class="hint" id="rfTarget"></p>
+    </div>
+    <div class="field">
+      <label for="rfDate">Date</label>
+      <input type="date" id="rfDate">
+    </div>
+    <div class="field">
+      <span class="lbl">Leg pain during the run</span>
+      <div class="pain" id="rfDuring"></div>
+      <div class="painkey"><span>0 none</span><span>10 worst</span></div>
+    </div>
+    <div class="field">
+      <label class="check"><input type="checkbox" id="rfFlag"><span>Sharp, pinpoint pain on the bone, or I was limping</span></label>
+    </div>
+    <details class="card">
+      <summary>Next-morning pain (if logging late)</summary>
+      <p class="note" style="margin-top:6px">Leave this for tomorrow normally. The app will ask you in the morning.</p>
+      <div class="pain" id="rfMorning"></div>
+    </details>
+    <button class="primary finish" id="rfSave">Save run</button>
   </section>
 </div>
 <div class="timer" id="timer" aria-live="polite"><span class="t" id="tVal">1:30</span><span class="lbl" id="tLbl">Rest</span><button id="tSub" aria-label="Subtract 15 seconds">−15s</button><button id="tAdd" aria-label="Add 15 seconds">+15s</button><button id="tSkip">Done</button></div>
@@ -225,8 +354,8 @@ async function flush(key){
   if (writing.has(key)) { queueRemote(key); return; }
   writing.add(key);
   try {
-    const body = key === "settings" ? state.settings : state.days[key];
-    await remote.collection("data/users/"+uid).doc(key === "settings" ? "settings" : "d"+key).set(JSON.parse(JSON.stringify(body)));
+    const body = key === "run" ? run : (key === "settings" ? state.settings : state.days[key]);
+    await remote.collection("data/users/"+uid).doc(key === "run" ? "run" : (key === "settings" ? "settings" : "d"+key)).set(JSON.parse(JSON.stringify(body)));
     $("syncNote").textContent = "Synced to your Claude account.";
   } catch(e) {
     if (e && e.code === "invalid_argument") { remote = null; $("syncNote").textContent = "Saved on this device (account sync unavailable)."; }
@@ -243,6 +372,7 @@ async function connect(){
     const seen = new Set();
     snap.docs.forEach(doc=>{
       const v = doc.data(); if (!v) return;
+      if (doc.id === "run"){ seen.add("run"); if ((v.updatedAt||0) > (run.updatedAt||0) && Array.isArray(v.logs)) { run = JSON.parse(JSON.stringify(v)); try{localStorage.setItem(RKEY, JSON.stringify(run));}catch(e){} changed=true; } else if ((run.updatedAt||0) > (v.updatedAt||0)) toPush.push("run"); return; }
       if (doc.id === "settings"){ seen.add("settings"); if ((v.updatedAt||0) > (state.settings.updatedAt||0)) { state.settings = v; changed=true; } else if ((state.settings.updatedAt||0) > (v.updatedAt||0)) toPush.push("settings"); return; }
       const n = parseInt(doc.id.slice(1),10); if (!n) return; seen.add(n);
       const l = state.days[n];
@@ -251,7 +381,8 @@ async function connect(){
     });
     Object.keys(state.days).forEach(k=>{ const n=+k; if(!seen.has(n) && state.days[n].updatedAt) toPush.push(n); });
     if (!seen.has("settings") && state.settings.updatedAt) toPush.push("settings");
-    if (changed){ saveLocal(); render(); }
+    if (!seen.has("run") && run.updatedAt) toPush.push("run");
+    if (changed){ saveLocal(); render(); if (mode === "run" && !$("runHome").classList.contains("hidden")) renderRun(); }
     toPush.forEach(queueRemote);
     $("syncNote").textContent = "Synced to your Claude account, so it follows you across devices.";
   } catch(e) { remote = null; }
@@ -344,10 +475,10 @@ function renderHist(){
 
 /* ---------- workout ---------- */
 function openDay(n){
-  curDay = n; $("home").classList.add("hidden"); $("work").classList.remove("hidden");
+  curDay = n; $("home").classList.add("hidden"); $("modeBar").classList.add("hidden"); $("work").classList.remove("hidden");
   renderWork(); window.scrollTo(0,0);
 }
-function closeDay(){ curDay=null; stopTimer(); $("work").classList.add("hidden"); $("home").classList.remove("hidden"); render(); window.scrollTo(0,0); }
+function closeDay(){ curDay=null; stopTimer(); $("work").classList.add("hidden"); $("home").classList.remove("hidden"); $("modeBar").classList.remove("hidden"); render(); window.scrollTo(0,0); }
 function renderWork(){
   const d = DAYS[curDay-1]; const r = rec(curDay) || { items:{} }; const u = state.settings.unit;
   $("barTitle").textContent = `Day ${d.n}`;
@@ -486,8 +617,230 @@ $("tAdd").onclick=()=>{ tEnd+=15000; if(tEnd>Date.now()){ beeped=false; $("timer
 $("tSkip").onclick=stopTimer;
 $("tSub").onclick=()=>{ tEnd-=15000; tick(); };
 
+
+/* ================= Running program: 1 km to 10 km, self-adjusting ================= */
+const RSTART = "2026-12-05", GOAL_KM = 10, GOAL_DATE = "2027-03-03", EASY_WEEKS = [5, 10];
+const RKEY = "run90-log-v1", MKEY = "app-mode";
+let run = { logs:[], updatedAt:0 };
+try { const s = JSON.parse(localStorage.getItem(RKEY) || "null"); if (s && Array.isArray(s.logs)) run = s; } catch(e) {}
+let mode = "gym"; try { mode = localStorage.getItem(MKEY) === "run" ? "run" : "gym"; } catch(e) {}
+
+const pad = n => String(n).padStart(2,"0");
+const iso = d => d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const parseISO = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); };
+const addDays = (s, n) => { const d = parseISO(s); d.setDate(d.getDate()+n); return iso(d); };
+const todayISO = () => iso(new Date());
+const dayDiff = (a, b) => Math.round((parseISO(b) - parseISO(a)) / 864e5);
+const fmtDay = s => parseISO(s).toLocaleDateString(undefined, { weekday:"short", month:"short", day:"numeric" });
+const fmtKm = k => { const r = Math.round(k*100)/100; return Math.abs(r*10 - Math.round(r*10)) > 1e-6 ? r.toFixed(2) : r.toFixed(1); };
+const floor20 = x => Math.floor(x*20 + 1e-9) / 20;
+const weekOf = s => Math.floor(dayDiff(RSTART, s) / 7) + 1;
+const isRunDay = s => { const k = ((dayDiff(RSTART, s) % 7) + 7) % 7; return k === 0 || k === 2 || k === 4; };
+const nextRunDay = from => { let d = from; for (let i = 0; i < 8 && !isRunDay(d); i++) d = addDays(d, 1); return d; };
+
+// The rule: grow by 10% of your longest run, at least 0.1 km and never more than 0.4 km.
+function stepFor(L){ return Math.max(0.1, Math.min(0.1 * L, 0.4)); }
+function targetFor(L, hold, dateISO){
+  if (EASY_WEEKS.includes(weekOf(dateISO))) return { km: Math.max(1, Math.round(0.75 * L * 20) / 20), kind: "easy" };
+  if (hold) return { km: L, kind: "build" };
+  return { km: Math.min(GOAL_KM, Math.max(L + 0.05, floor20(L + stepFor(L)))), kind: "build" };
+}
+
+function saveRun(){ run.updatedAt = Date.now(); try { localStorage.setItem(RKEY, JSON.stringify(run)); } catch(e) {} if (typeof queueRemote === "function") queueRemote("run"); }
+function sortedLogs(){ return run.logs.slice().sort((a,b)=> a.date===b.date ? a.id-b.id : (a.date<b.date?-1:1)); }
+
+function hasPain(l){ return l.during >= 3 || (l.morning != null && l.morning >= 1); }
+function verdictFor(l, prev){
+  const m = l.morning;
+  if (l.flag || l.during >= 5 || (m != null && m >= 5)) return "back";
+  if (hasPain(l)) return prev === "rep" ? "back" : "rep";  // amber twice in a row steps back
+  return "go";
+}
+// Walk every logged run. Your level is your longest pain-free run; it sets the next target.
+function runStatus(){
+  let L = 1.0, hold = true, prev = null;
+  const logs = sortedLogs();
+  logs.forEach(l => {
+    const t = targetFor(L, hold, l.date); l.target = t.km; l.kind = t.kind; l.before = L;
+    const v = verdictFor(l, prev); l.verdict = v; l.pending = (l.morning == null);
+    l.spike = v === "go" && l.km > L * 1.1 + 0.05;
+    if (v === "go"){ if (l.km > L + 0.001) { L = Math.round(l.km * 100) / 100; hold = false; } else if (l.km >= t.km - 0.05 && t.kind === "build") hold = false; }
+    else if (v === "back"){ L = Math.max(1, Math.round(L * 0.75 * 20) / 20); hold = true; }
+    prev = v;
+  });
+  const last = logs[logs.length - 1] || null, t = todayISO();
+  let due;
+  if (!last) due = t > RSTART ? t : RSTART;
+  else { const earliest = addDays(last.date, 2); due = earliest <= t ? t : nextRunDay(earliest); }
+  return { L, hold, logs, last, due, next: targetFor(L, hold, due), done: L >= GOAL_KM - 0.001 };
+}
+// Project the rest of the plan forward from where you are now, assuming each run goes to plan.
+function projection(st){
+  const out = []; let L = st.L, hold = st.hold, d = st.due, first = true, n = 0;
+  while (n++ < 80){
+    const t = first ? st.next : targetFor(L, hold, d);
+    out.push({ date: d, km: t.km, kind: t.kind, week: weekOf(d) });
+    if (t.kind === "build") { L = Math.max(L, t.km); hold = false; }
+    if (L >= GOAL_KM - 0.001 && t.kind === "build") break;
+    first = false; d = nextRunDay(addDays(d, 2));
+  }
+  return out;
+}
+
+function painButtons(el, val, onPick){
+  el.innerHTML = "";
+  for (let i = 0; i <= 10; i++){
+    const b = document.createElement("button"); b.type = "button"; b.textContent = i;
+    b.className = i <= 2 ? "p-g" : (i <= 4 ? "p-a" : "p-r");
+    b.setAttribute("aria-pressed", String(val === i)); b.setAttribute("aria-label", "Pain " + i + " out of 10");
+    b.onclick = () => { onPick(val === i ? null : i); };
+    el.appendChild(b);
+  }
+}
+const VTEXT = { go:"Green", rep:"Amber", back:"Red" };
+
+function renderRun(){
+  const st = runStatus(), t = todayISO(), proj = st.done ? [] : projection(st);
+  const hit = km => { const lg = st.logs.find(l => l.verdict === "go" && l.km >= km - 0.001); if (lg) return { date: lg.date, done: true }; const p = proj.find(x => x.kind === "build" && x.km >= km - 0.001); return p ? { date: p.date, done: false } : null; };
+  const h5 = hit(5), h10 = hit(10);
+  // hero
+  if (st.done){
+    $("rKm").innerHTML = "10<small>km</small>"; $("rMeta").textContent = "Goal reached";
+    $("rDue").textContent = "You've run 10 km. Next up: time goals."; $("rLogBtn").textContent = "Log an extra run";
+  } else {
+    $("rKm").innerHTML = fmtKm(st.next.km) + "<small>km</small>";
+    const repeat = st.last && (st.last.verdict === "rep" || st.last.verdict === "back");
+    $("rMeta").textContent = `Run ${st.logs.length + 1}, week ${weekOf(st.due)}` + (st.next.kind === "easy" ? ", easier week" : "") + (repeat ? (st.last.verdict === "back" ? ", stepped back" : ", repeat") : "");
+    const since = st.last ? dayDiff(st.last.date, t) : 99;
+    if (st.last && since < 2) $("rDue").innerHTML = `Rest day today. Next run <b>${fmtDay(st.due)}</b>.`;
+    else if (st.due <= t) $("rDue").innerHTML = "<b>Ready today.</b> Easy, conversational pace.";
+    else $("rDue").innerHTML = `Next run <b>${fmtDay(st.due)}</b>.`;
+    $("rLogBtn").textContent = (st.last && since < 2) ? "Log a run anyway" : "Log this run";
+  }
+  // morning check
+  const mc = $("rMorning"); mc.innerHTML = "";
+  if (st.last && st.last.morning == null && st.last.date < t){
+    const card = document.createElement("div"); card.className = "card";
+    card.innerHTML = `<h4>How's your leg this morning?</h4><p>After your ${fmtKm(st.last.km)} km run on ${fmtDay(st.last.date)}. 0 is no pain.</p><div class="pain"></div>`;
+    painButtons(card.querySelector(".pain"), null, v => { const L = run.logs.find(x => x.id === st.last.id); L.morning = v; saveRun(); renderRun(); });
+    mc.appendChild(card);
+  }
+  // verdict for the last run
+  const vc = $("rVerdict"); vc.innerHTML = "";
+  if (st.last){
+    const L = st.last, v = L.verdict, nk = st.done ? "" : fmtKm(st.next.km);
+    let h, p;
+    if (v === "go"){
+      h = "Green: target updated";
+      p = st.done ? "That was 10 km. Goal reached." : (L.km > L.target + 0.05 ? `You ran ${fmtKm(L.km)} km, past your ${fmtKm(L.target)} km target. Your plan now builds from ${fmtKm(L.km)} km, so next run is ${nk} km.` : (L.km < L.target - 0.05 ? `You ran ${fmtKm(L.km)} of ${fmtKm(L.target)} km, pain-free. Next run is ${nk} km.` : `Leg felt good. Next run is ${nk} km.`));
+      if (L.spike) p += ` That run was ${Math.round((L.km / L.before - 1) * 100)}% longer than your previous longest. Jumps over 10% are linked to more injuries, so stay close to the target next time.`;
+    } else if (v === "rep"){ h = "Amber: repeat the distance"; p = L.km < L.target - 0.05 && !(L.during >= 3 || (L.morning != null && L.morning >= 1)) ? `You ran ${fmtKm(L.km)} of ${fmtKm(L.target)} km, so try ${nk} km again.` : `Some pain showed up. Repeat ${nk} km before moving on.`; }
+    else { h = "Red: step back"; p = `Next run drops to ${nk} km. If the pain is sharp, on the bone, or you're limping, stop running and check with your physio.`; }
+    if (L.pending && v !== "back") p += " This may change after your morning check.";
+    const card = document.createElement("div"); card.className = "card verdict " + v;
+    const h4 = document.createElement("h4"); h4.innerHTML = '<span class="dot"></span>'; h4.append(h);
+    const pp = document.createElement("p"); pp.textContent = p; card.append(h4, pp); vc.appendChild(card);
+  }
+  // forecast
+  const fc = $("rForecast");
+  const lag = h10 && !h10.done ? dayDiff(GOAL_DATE, h10.date) : 0;
+  const tone = !h10 ? "" : h10.done ? "Goal reached" : lag <= 0 ? (lag < 0 ? `${-lag} days ahead of plan` : "On track") : `${lag} days behind plan`;
+  const md = s => parseISO(s).toLocaleDateString(undefined, { month:"short", day:"numeric" });
+  fc.innerHTML = `<div class="fc"><span>5 km</span><b>${h5 ? md(h5.date) : "–"}</b><em>${h5 ? (h5.done ? "Done" : "Projected") : ""}</em></div>
+    <div class="fc"><span>10 km</span><b>${h10 ? md(h10.date) : "–"}</b><em>${h10 ? (h10.done ? "Done" : "Projected") : ""}</em></div>
+    <div class="fc"><span>Goal</span><b>${md(GOAL_DATE)}</b><em>${tone}</em></div>`;
+  // chart: done runs + projected runs
+  const items = st.logs.map(l => ({ km: l.km, s: "done", v: l.verdict })).concat(proj.map((x, i) => ({ km: x.km, s: i === 0 ? "next" : "plan" })));
+  const box = $("rChart"), W = Math.max(300, box.clientWidth || 360), H = 160, pl = 22, pb = 18, bw = (W - pl) / Math.max(items.length, 1), ys = v => H - pb - Math.min(v, 11) / 11 * (H - pb - 6);
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${st.logs.length} runs done and ${proj.length} projected, rising to 10 km.">`;
+  [0, 5, 10].forEach(g => { svg += `<line x1="${pl}" x2="${W}" y1="${ys(g)}" y2="${ys(g)}" stroke="var(--line)"${g===5?' stroke-dasharray="3 3"':''}/><text x="${pl-5}" y="${ys(g)+4}" text-anchor="end" font-size="10" fill="var(--steel)" font-family="Barlow, sans-serif">${g}</text>`; });
+  items.forEach((it, i) => {
+    const fill = it.s === "done" ? (it.v === "go" ? "var(--plate)" : (it.v === "rep" ? "var(--rep)" : "var(--back)")) : (it.s === "next" ? "var(--ink)" : "var(--line)");
+    svg += `<rect x="${(pl + i*bw + 1).toFixed(1)}" y="${ys(it.km).toFixed(1)}" width="${Math.max(1, bw-2).toFixed(1)}" height="${(H-pb-ys(it.km)).toFixed(1)}" rx="1.5" fill="${fill}"/>`;
+  });
+  svg += `<text x="${pl}" y="${H-4}" font-size="10" fill="var(--steel)" font-family="Barlow, sans-serif">Run 1</text><text x="${W}" y="${H-4}" text-anchor="end" font-size="10" fill="var(--steel)" font-family="Barlow, sans-serif">Run ${items.length}</text></svg>`;
+  box.innerHTML = svg + `<div class="cap"><span>Yellow: done. Dark: next. Grey: projected.</span><span>Dashed: 5 km</span></div>`;
+  $("rCount").textContent = st.done ? "Goal reached" : `${st.logs.length} done, ${proj.length} to go`;
+  // plan by week: logged runs, then projected
+  const pl2 = $("rPlan"); pl2.innerHTML = "";
+  const rows = st.logs.map(l => ({ date: l.date, km: l.km, target: l.target, kind: l.kind, log: l })).concat(proj.map((x, i) => ({ date: x.date, km: x.km, kind: x.kind, next: i === 0 })));
+  { const f5 = rows.find(r => !r.log && r.kind === "build" && r.km >= 5); if (f5 && !(h5 && h5.done)) f5.mile = true; const f10 = rows.find(r => !r.log && r.km >= 10); if (f10) f10.mile = true; }
+  const weeks = {}; rows.forEach(r => { const w = Math.max(1, weekOf(r.date)); (weeks[w] = weeks[w] || []).push(r); });
+  Object.keys(weeks).map(Number).sort((a, b) => a - b).forEach(w => {
+    const rs = weeks[w], tot = rs.reduce((a, r) => a + r.km, 0);
+    const bx = document.createElement("div"); bx.className = "rweek";
+    const h4 = document.createElement("h4"); h4.textContent = "Week " + w + (EASY_WEEKS.includes(w) ? " (easier)" : "");
+    const sp = document.createElement("span"); sp.textContent = fmtKm(tot) + " km total"; h4.appendChild(sp); bx.appendChild(h4);
+    rs.forEach(r => {
+      const row = document.createElement("div"); row.className = "rrow" + (r.log ? " done" : "") + (r.next ? " next" : "") + (r.mile ? " mile" : "");
+      const n = document.createElement("span"); n.className = "n"; n.textContent = fmtDay(r.date).split(",")[0];
+      const d = document.createElement("span"); d.className = "d";
+      if (r.log){ d.innerHTML = '<span class="dot ' + r.log.verdict + '" style="display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px"></span>'; d.append(fmtDay(r.date).replace(/^\w+,?\s*/, "") + ", target " + fmtKm(r.target)); }
+      else d.textContent = fmtDay(r.date).replace(/^\w+,?\s*/, "") + (r.next ? ", next" : "");
+      const k = document.createElement("span"); k.className = "k"; k.textContent = fmtKm(r.km) + " km";
+      row.append(n, d, k); bx.appendChild(row);
+    });
+    pl2.appendChild(bx);
+  });
+  // log
+  const lg = $("rLog"); lg.innerHTML = "";
+  if (!st.logs.length) lg.innerHTML = '<p class="empty">No runs yet. After each run, log the distance and your pain score. Your next target updates from what you actually ran.</p>';
+  st.logs.slice().reverse().forEach((l, j) => {
+    const row = document.createElement("div"); row.className = "row";
+    const t1 = document.createElement("span"); t1.className = "t"; t1.textContent = fmtKm(l.km) + " km";
+    const pend = l.pending && l.verdict !== "back";
+    const pill = document.createElement("span"); pill.className = "pill " + (pend ? "pend" : l.verdict); pill.textContent = pend ? "Morning check" : VTEXT[l.verdict];
+    const s = document.createElement("span"); s.className = "s"; s.style.gridColumn = "1 / -1";
+    s.textContent = `${fmtDay(l.date)}, target ${fmtKm(l.target)} km. Pain during ${l.during}/10, next morning ${l.morning == null ? "not yet" : l.morning + "/10"}${l.flag ? ", bone pain or limping" : ""}.`;
+    row.append(t1, pill, s);
+    if (j === 0){ const del = document.createElement("button"); del.className = "danger"; del.style.gridColumn = "1 / -1"; del.style.textAlign = "left"; del.textContent = "Delete this run";
+      del.onclick = () => { if (confirmDelete(del)) { run.logs = run.logs.filter(x => x.id !== l.id); saveRun(); renderRun(); } }; row.appendChild(del); }
+    lg.appendChild(row);
+  });
+}
+function confirmDelete(btn){ if (btn.dataset.armed) return true; btn.dataset.armed = "1"; btn.textContent = "Tap again to delete"; setTimeout(() => { btn.dataset.armed = ""; btn.textContent = "Delete this run"; }, 3000); return false; }
+/* log form */
+let form = null;
+function openRunForm(){
+  const st = runStatus(), tgt = st.done ? 10 : st.next.km;
+  form = { during: null, morning: null };
+  $("rfTitle").textContent = st.done ? "Extra run" : `Run ${st.logs.length + 1}`;
+  $("rfKm").value = fmtKm(tgt); $("rfTarget").textContent = `Target ${fmtKm(tgt)} km. Enter what you actually ran, more or less. Your next target updates from it.`;
+  $("rfDate").value = todayISO(); $("rfDate").max = todayISO(); $("rfFlag").checked = false;
+  drawFormPain();
+  $("runHome").classList.add("hidden"); $("modeBar").classList.add("hidden"); $("runForm").classList.remove("hidden"); window.scrollTo(0, 0);
+}
+function drawFormPain(){
+  painButtons($("rfDuring"), form.during, v => { form.during = v; drawFormPain(); });
+  painButtons($("rfMorning"), form.morning, v => { form.morning = v; drawFormPain(); });
+  $("rfSave").disabled = form.during == null; $("rfSave").style.opacity = form.during == null ? .5 : 1;
+  $("rfSave").textContent = form.during == null ? "Pick your pain score to save" : "Save run";
+}
+function closeRunForm(){ $("runForm").classList.add("hidden"); $("modeBar").classList.remove("hidden"); $("runHome").classList.remove("hidden"); renderRun(); window.scrollTo(0, 0); }
+$("rfMinus").onclick = () => { $("rfKm").value = (Math.max(0, (parseFloat($("rfKm").value) || 0) - 0.05)).toFixed(2); };
+$("rfPlus").onclick = () => { $("rfKm").value = ((parseFloat($("rfKm").value) || 0) + 0.05).toFixed(2); };
+$("rfBack").onclick = closeRunForm;
+$("rLogBtn").onclick = openRunForm;
+$("rfSave").onclick = () => {
+  if (form.during == null) return;
+  const km = parseFloat(String($("rfKm").value).replace(",", "."));
+  if (!(km > 0)) { $("rfKm").focus(); return; }
+  run.logs.push({ id: Date.now(), date: $("rfDate").value || todayISO(), km: Math.round(km*100)/100, during: form.during, morning: form.morning, flag: $("rfFlag").checked });
+  saveRun(); closeRunForm();
+};
+
+/* program switch */
+function setMode(m){
+  mode = m; try { localStorage.setItem(MKEY, m); } catch(e) {}
+  document.querySelectorAll("#modeSeg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.m === m)));
+  $("home").classList.toggle("hidden", m !== "gym"); $("runHome").classList.toggle("hidden", m !== "run");
+  document.title = m === "run" ? "Run to 10 km" : "84-Day Training Log";
+  if (m === "run") renderRun(); else render();
+}
+document.querySelectorAll("#modeSeg button").forEach(b => b.onclick = () => { setMode(b.dataset.m); window.scrollTo(0, 0); });
+
 function render(){ if (curDay) renderWork(); else { renderHome(); if(!$("hist").classList.contains("hidden")) renderHist(); } }
-render();
+setMode(mode);
 connect();
 </script>
 </body>
